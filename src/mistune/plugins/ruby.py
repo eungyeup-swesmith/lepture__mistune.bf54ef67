@@ -30,8 +30,6 @@ def parse_ruby(inline: "InlineParser", m: Match[str], state: "InlineState") -> i
 
     next_match = _ruby_re.match(state.src, end_pos)
     if next_match:
-        for tok in tokens:
-            state.append_token(tok)
         return parse_ruby(inline, next_match, state)
 
     # repeat link logic
