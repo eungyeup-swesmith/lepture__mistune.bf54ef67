@@ -96,13 +96,7 @@ class Markdown:
 
         self.block.parse(state)
 
-        for hook2 in self.before_render_hooks:
-            hook2(self, state)
-
         result = self.render_state(state)
-
-        for hook3 in self.after_render_hooks:
-            result = hook3(self, result, state)
         return result, state
 
     def read(
