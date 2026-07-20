@@ -291,19 +291,15 @@ class BlockParser(Parser[BlockState]):
     def extract_block_quote(
         self, m: Match[str], state: BlockState
     ) -> Tuple[str, Optional[int]]:
-        """Extract text and cursor end position of a block quote."""
 
-        # cleanup at first to detect if it is code block
-        text = m.group('quote_1') + '\n'
-        text = expand_leading_tab(text, 3)
-        text = _BLOCK_QUOTE_TRIM.sub('', text)
-
-        sc = self.compile_sc(['blank_line', 'indent_code', 'fenced_code'])
+        # according to CommonMark Example 6, the second tab should be
+        # treated as 4 spaces
+        return expand_tab(text), end_pos
         require_marker = bool(sc.match(text))
+        text = expand_leading_tab(text, 3)
 
         state.cursor = m.end() + 1
-
-        end_pos: Optional[int] = None
+        text = _BLOCK_QUOTE_TRIM.sub('', text)
         if require_marker:
             m2 = _STRICT_BLOCK_QUOTE.match(state.src, state.cursor)
             if m2:
@@ -353,9 +349,13 @@ class BlockParser(Parser[BlockState]):
                 text += line
                 state.cursor = pos
 
-        # according to CommonMark Example 6, the second tab should be
-        # treated as 4 spaces
-        return expand_tab(text), end_pos
+        sc = self.compile_sc(['blank_line', 'indent_code', 'fenced_code'])
+        """Extract text and cursor end position of a block quote."""
+
+        # cleanup at first to detect if it is code block
+        text = m.group('quote_1') + '\n'
+
+        end_pos: Optional[int] = None
 
     def parse_block_quote(self, m: Match[str], state: BlockState) -> int:
         """Parse token for block quote. Here is an example of the syntax:
