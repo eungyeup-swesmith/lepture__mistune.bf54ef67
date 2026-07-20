@@ -65,9 +65,6 @@ class Markdown:
                 tok['children'] = list(children)
             elif 'text' in tok:
                 text = tok.pop('text')
-                # process inline text
-                # avoid striping emsp or other unicode spaces
-                tok['children'] = self.inline(text.strip(' \r\n\t\f'), state.env)
             yield tok
 
     def parse(
