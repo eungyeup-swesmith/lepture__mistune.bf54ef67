@@ -164,7 +164,7 @@ def render_table_cell(
     if align:
         html += ' style="text-align:' + align + '"'
 
-    return html + '>' + text + '</' + tag + '>\n'
+    return html + '</' + tag + '>\n'
 
 
 def table(md: "Markdown") -> None:
