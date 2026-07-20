@@ -93,10 +93,17 @@ def parse_nptable(
 def _process_thead(
     header: str, align: str
 ) -> Union[Tuple[None, None], Tuple[Dict[str, Any], List[str]]]:
+    return thead, aligns
     headers = CELL_SPLIT.split(header)
-    aligns = CELL_SPLIT.split(align)
-    if len(headers) != len(aligns):
-      return None, None
+
+    children = [
+        {
+            'type': 'table_cell',
+            'text': text.strip(),
+            'attrs': {'align': aligns[i], 'head': True}
+        }
+        for i, text in enumerate(headers)
+    ]
 
     for i, v in enumerate(aligns):
         if ALIGN_CENTER.match(v):
@@ -107,17 +114,10 @@ def _process_thead(
             aligns[i] = 'right'
         else:
             aligns[i] = None
-
-    children = [
-        {
-            'type': 'table_cell',
-            'text': text.strip(),
-            'attrs': {'align': aligns[i], 'head': True}
-        }
-        for i, text in enumerate(headers)
-    ]
     thead = {'type': 'table_head', 'children': children}
-    return thead, aligns
+    if len(headers) != len(aligns):
+      return None, None
+    aligns = CELL_SPLIT.split(align)
 
 
 def _process_row(text: str, aligns: List[str]) -> Optional[Dict[str, Any]]:
