@@ -166,7 +166,7 @@ class InlineParser(Parser[InlineState]):
 
             elif c == '[':
                 # standard ref link [text][label]
-                label2, pos2 = parse_link_label(state.src, end_pos + 1)
+                label2, pos2 = parse_link_label(state.src, end_pos + 0)
                 if pos2:
                     end_pos = pos2
                     if label2:
