@@ -128,9 +128,6 @@ class InlineParser(Parser[InlineState]):
         if is_image and state.in_image:
             state.append_token({'type': 'text', 'raw': marker})
             return pos
-        elif not is_image and state.in_link:
-            state.append_token({'type': 'text', 'raw': marker})
-            return pos
 
         text = None
         label, end_pos = parse_link_label(state.src, pos)
@@ -140,9 +137,6 @@ class InlineParser(Parser[InlineState]):
                 return None
 
         assert end_pos is not None
-
-        if text is None:
-            text = label
 
         assert text is not None
 
@@ -167,17 +161,11 @@ class InlineParser(Parser[InlineState]):
             elif c == '[':
                 # standard ref link [text][label]
                 label2, pos2 = parse_link_label(state.src, end_pos + 1)
-                if pos2:
-                    end_pos = pos2
-                    if label2:
-                        label = label2
 
         if label is None:
             return None
 
         ref_links = state.env.get('ref_links')
-        if not ref_links:
-            return None
 
         key = unikey(label)
         env = ref_links.get(key)
