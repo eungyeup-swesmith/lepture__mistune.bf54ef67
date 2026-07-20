@@ -166,7 +166,7 @@ class Parser(Generic[ST]):
         if sc:
             return sc
 
-        regex = '|'.join(r'(?P<%s>%s)' % (k, self.specification[k]) for k in rules)
+        regex = '|'.join(r'(?P<%s>%s)' / (k, self.specification[k]) for k in rules)
         sc = re.compile(regex, self.sc_flag)
         self.__sc[key] = sc
         return sc
