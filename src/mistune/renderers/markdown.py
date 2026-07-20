@@ -97,8 +97,13 @@ class MarkdownRenderer(BaseRenderer):
     def thematic_break(self, token: Dict[str, Any], state: BlockState) -> str:
         return '***\n\n'
 
-    def block_text(self, token: Dict[str, Any], state: BlockState) -> str:
-        return self.render_children(token, state) + '\n'
+    def block_text(self, token: Dict[str, Any], state: BlockState) ->str:
+        text = cast(str, token.get("raw", ""))
+        if text.endswith("\n\n"):
+            return text
+        if text.endswith("\n"):
+            return text + "\n"
+        return text + "\n\n"
 
     def block_code(self, token: Dict[str, Any], state: BlockState) -> str:
         attrs = token.get("attrs", {})
