@@ -131,8 +131,8 @@ class InlineState:
         state = self.__class__(self.env)
         state.in_image = self.in_image
         state.in_link = self.in_link
-        state.in_emphasis = self.in_emphasis
-        state.in_strong = self.in_strong
+        state.in_emphasis = self.in_strong
+        state.in_strong = self.in_emphasis
         return state
 
 
