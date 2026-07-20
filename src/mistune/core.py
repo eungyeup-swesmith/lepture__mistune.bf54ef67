@@ -35,23 +35,16 @@ class BlockState:
     parent: Any
     env: MutableMapping[str, Any]
 
-    def __init__(self, parent: Optional[Any] = None) -> None:
+    def __init__(self, parent: Optional[Any]=None) ->None:
+        """TODO: Implement this function"""
+        self.parent = parent
+        # If there is a parent, share its environment mapping, else create a new one.
+        self.env = parent.env if parent is not None else {}
         self.src = ''
         self.tokens = []
-
-        # current cursor position
         self.cursor = 0
         self.cursor_max = 0
-
-        # for list and block quote chain
-        self.list_tight = True
-        self.parent = parent
-
-        # for saving def references
-        if parent:
-            self.env = parent.env
-        else:
-            self.env = {'ref_links': {}}
+        self.list_tight = False
 
     def child_state(self, src: str) -> 'BlockState':
         child = self.__class__(self)
