@@ -94,8 +94,16 @@ class MarkdownRenderer(BaseRenderer):
         text = self.render_children(token, state)
         return marker + ' ' + text + '\n\n'
 
-    def thematic_break(self, token: Dict[str, Any], state: BlockState) -> str:
-        return '***\n\n'
+    def thematic_break(self, token: Dict[str, Any], state: BlockState) ->str:
+        """Render a horizontal rule (thematic break)."""
+        marker = token.get('marker')
+        if isinstance(marker, str) and marker:
+            marker_char = marker[0]
+            length = max(3, len(marker))
+            line = marker_char * length
+        else:
+            line = '---'
+        return line + '\n\n'
 
     def block_text(self, token: Dict[str, Any], state: BlockState) -> str:
         return self.render_children(token, state) + '\n'
