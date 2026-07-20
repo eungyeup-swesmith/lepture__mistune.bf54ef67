@@ -162,8 +162,6 @@ def insert(md: "Markdown") -> None:
         parse_insert,
         before='link',
     )
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('insert', render_insert)
 
 
 def superscript(md: "Markdown") -> None:
