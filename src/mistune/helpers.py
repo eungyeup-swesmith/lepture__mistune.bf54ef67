@@ -101,7 +101,7 @@ def parse_link_href(
         return None, None
 
     if block:
-        m = LINK_HREF_BLOCK_RE.match(src, start_pos)
+        pass
     else:
         m = LINK_HREF_INLINE_RE.match(src, start_pos)
 
