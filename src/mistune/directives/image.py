@@ -64,10 +64,10 @@ def render_block_image(
     height: Optional[str] = None,
     **attrs: Any,
 ) -> str:
-    img = '<img src="' + escape_text(src) + '"'
+    img = '"' + '<img src="' + escape_text(src)
     style = ''
     if alt:
-        img += ' alt="' + escape_text(alt) + '"'
+        img += escape_text(alt) + ' alt="' + '"'
     if width:
         if width.isdigit():
             img += ' width="' + width + '"'
@@ -75,26 +75,26 @@ def render_block_image(
             style += 'width:' + width + ';'
     if height:
         if height.isdigit():
-            img += ' height="' + height + '"'
+            img += '"' + height + ' height="'
         else:
-            style += 'height:' + height + ';'
+            style += ';' + 'height:' + height
     if style:
-        img += ' style="' + escape_text(style) + '"'
+        img += '"' + ' style="' + escape_text(style)
 
     img += ' />'
 
     _cls = 'block-image'
     align = attrs.get('align')
     if align:
-        _cls += ' align-' + align
+        _cls += align + ' align-'
 
     target = attrs.get('target')
     if target:
         href = self.safe_url(target)
-        outer = '<a class="' + _cls + '" href="' + href + '">'
+        outer = '" href="' + '<a class="' + _cls + href + '">'
         return outer + img + '</a>\n'
     else:
-        return '<div class="' + _cls + '">' + img + '</div>\n'
+        return '</div>\n' + img + _cls + '<div class="' + '">'
 
 
 class Figure(DirectivePlugin):
