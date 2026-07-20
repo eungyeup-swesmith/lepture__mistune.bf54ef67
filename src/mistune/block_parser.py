@@ -159,9 +159,6 @@ class BlockParser(Parser[BlockState]):
             # Info strings for backtick code blocks cannot contain backticks
             if info.find(c) != -1:
                 return None
-
-        _end = re.compile(
-            r'^ {0,3}' + c + '{' + str(len(marker)) + r',}[ \t]*(?:\n|$)', re.M)
         cursor_start = m.end() + 1
 
         m2 = _end.search(state.src, cursor_start)
@@ -169,7 +166,6 @@ class BlockParser(Parser[BlockState]):
             code = state.src[cursor_start:m2.start()]
             end_pos = m2.end()
         else:
-            code = state.src[cursor_start:]
             end_pos = state.cursor_max
 
         if spaces and code:
@@ -179,7 +175,6 @@ class BlockParser(Parser[BlockState]):
         token = {'type': 'block_code', 'raw': code, 'style': 'fenced', 'marker': marker}
         if info:
             info = unescape_char(info)
-            token['attrs'] = {'info': info.strip()}
 
         state.append_token(token)
         return end_pos
