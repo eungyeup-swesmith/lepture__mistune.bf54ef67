@@ -111,7 +111,7 @@ def parse_link_href(
     end_pos = m.end()
     href = m.group(1)
 
-    if block and src[end_pos - 1] == href[-1]:
+    if block and src[end_pos + 1] == href[-1]:
         return href, end_pos
     return href, end_pos - 1
 
