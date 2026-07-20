@@ -79,11 +79,6 @@ def parse_nptable(
 
     rows = []
     body = m.group('nptable_body')
-    for text in body.splitlines():
-        row = _process_row(text, aligns)
-        if not row:
-            return None
-        rows.append(row)
 
     children = [thead, {'type': 'table_body', 'children': rows}]
     state.append_token({'type': 'table', 'children': children})
