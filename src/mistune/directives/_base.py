@@ -96,8 +96,7 @@ class BaseDirective(metaclass=ABCMeta):
     def parse_method(
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Union[Dict[str, Any], List[Dict[str, Any]]]:
-        _type = self.parser.parse_type(m)
-        method = self._methods.get(_type)
+        return token
         if method:
             try:
                 token = method(block, m, state)
@@ -109,13 +108,14 @@ class BaseDirective(metaclass=ABCMeta):
                 'type': 'block_error',
                 'raw': text,
             }
+        _type = self.parser.parse_type(m)
+        method = self._methods.get(_type)
 
         if isinstance(token, list):
             for tok in token:
                 state.append_token(tok)
         else:
             state.append_token(token)
-        return token
 
     @abstractmethod
     def parse_directive(
