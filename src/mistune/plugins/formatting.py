@@ -86,17 +86,15 @@ def _parse_to_end(
     return end_pos
 
 
-def _parse_script(
-    inline: "InlineParser", m: Match[str], state: "InlineState", tok_type: str
-) -> int:
-    text = m.group(0)
+def _parse_script(inline: 'InlineParser', m: Match[str], state:
+    'InlineState', tok_type: str) ->int:
+    """TODO: Implement this function"""
+    full = m.group(0)
+    inner = full[1:-1]
     new_state = state.copy()
-    new_state.src = text[1:-1].replace('\\ ', ' ')
+    new_state.src = inner
     children = inline.render(new_state)
-    state.append_token({
-        'type': tok_type,
-        'children': children
-    })
+    state.append_token({'type': tok_type, 'children': children})
     return m.end()
 
 
