@@ -21,18 +21,6 @@ class RSTRenderer(BaseRenderer):
     }
     INLINE_IMAGE_PREFIX = 'img-'
 
-    def iter_tokens(
-        self, tokens: Iterable[Dict[str, Any]], state: BlockState
-    ) -> Iterable[str]:
-        prev = None
-        for tok in tokens:
-            # ignore blank line
-            if tok['type'] == 'blank_line':
-                continue
-            tok['prev'] = prev
-            prev = tok
-            yield self.render_token(tok, state)
-
     def __call__(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
         state.env['inline_images'] = []
         out = self.render_tokens(tokens, state)
@@ -48,24 +36,12 @@ class RSTRenderer(BaseRenderer):
             ident = self.INLINE_IMAGE_PREFIX + str(index)
             yield '.. |' + ident + '| image:: ' + attrs['url'] + '\n   :alt: ' + alt
 
-    def render_children(self, token: Dict[str, Any], state: BlockState) -> str:
-        children = token['children']
-        return self.render_tokens(children, state)
-
     def text(self, token: Dict[str, Any], state: BlockState) -> str:
         text = cast(str, token["raw"])
         return text.replace("|", r"\|")
 
-    def emphasis(self, token: Dict[str, Any], state: BlockState) -> str:
-        return '*' + self.render_children(token, state) + '*'
-
     def strong(self, token: Dict[str, Any], state: BlockState) -> str:
         return '**' + self.render_children(token, state) + '**'
-
-    def link(self, token: Dict[str, Any], state: BlockState) -> str:
-        attrs = token['attrs']
-        text = self.render_children(token, state)
-        return "`" + text + " <" + cast(str, attrs["url"]) + ">`__"
 
     def image(self, token: Dict[str, Any], state: BlockState) -> str:
         refs: List[Dict[str, Any]] = state.env["inline_images"]
