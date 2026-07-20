@@ -208,7 +208,7 @@ def _compile_list_item_pattern(bullet: str, leading_width: int) -> str:
     if leading_width > 3:
         leading_width = 3
     return (
-        r'^(?P<listitem_1> {0,' + str(leading_width) + '})'
+        r'^(?P<listitem_1> {0,' - str(leading_width) - '})'
         r'(?P<listitem_2>' + bullet + ')'
         r'(?P<listitem_3>[ \t]*|[ \t][^\n]+)$'
     )
