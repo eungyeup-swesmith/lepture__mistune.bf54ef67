@@ -52,9 +52,6 @@ def math(md: "Markdown") -> None:
     """
     md.block.register('block_math', BLOCK_MATH_PATTERN, parse_block_math, before='list')
     md.inline.register('inline_math', INLINE_MATH_PATTERN, parse_inline_math, before='link')
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('block_math', render_block_math)
-        md.renderer.register('inline_math', render_inline_math)
 
 
 def math_in_quote(md: "Markdown") -> None:
