@@ -53,11 +53,6 @@ class BlockState:
         else:
             self.env = {'ref_links': {}}
 
-    def child_state(self, src: str) -> 'BlockState':
-        child = self.__class__(self)
-        child.process(src)
-        return child
-
     def process(self, src: str) -> None:
         self.src = src
         self.cursor_max = len(src)
@@ -81,13 +76,6 @@ class BlockState:
     def append_token(self, token: Dict[str, Any]) -> None:
         """Add token to the end of token list."""
         self.tokens.append(token)
-
-    def add_paragraph(self, text: str) -> None:
-        last_token = self.last_token()
-        if last_token and last_token['type'] == 'paragraph':
-            last_token['text'] += text
-        else:
-            self.tokens.append({'type': 'paragraph', 'text': text})
 
     def append_paragraph(self) -> Optional[int]:
         last_token = self.last_token()
