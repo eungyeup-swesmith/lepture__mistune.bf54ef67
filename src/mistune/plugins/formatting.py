@@ -192,5 +192,3 @@ def subscript(md: "Markdown") -> None:
     :param md: Markdown instance
     """
     md.inline.register('subscript', SUBSCRIPT_PATTERN, parse_subscript, before='linebreak')
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('subscript', render_subscript)
