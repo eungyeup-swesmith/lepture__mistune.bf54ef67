@@ -56,45 +56,23 @@ class Image(DirectivePlugin):
             md.renderer.register('block_image', render_block_image)
 
 
-def render_block_image(
-    self: 'HTMLRenderer',
-    src: str,
-    alt: Optional[str] = None,
-    width: Optional[str] = None,
-    height: Optional[str] = None,
-    **attrs: Any,
-) -> str:
+def render_block_image(self: 'HTMLRenderer', src: str, alt: Optional[str]=
+    None, width: Optional[str]=None, height: Optional[str]=None, **attrs: Any
+    ) ->str:
+    """Render an HTML <img> tag for a block image."""
     img = '<img src="' + escape_text(src) + '"'
-    style = ''
-    if alt:
+    if alt is not None:
         img += ' alt="' + escape_text(alt) + '"'
     if width:
-        if width.isdigit():
-            img += ' width="' + width + '"'
-        else:
-            style += 'width:' + width + ';'
+        img += ' width="' + escape_text(width) + '"'
     if height:
-        if height.isdigit():
-            img += ' height="' + height + '"'
-        else:
-            style += 'height:' + height + ';'
-    if style:
-        img += ' style="' + escape_text(style) + '"'
-
-    img += ' />'
-
-    _cls = 'block-image'
-    align = attrs.get('align')
-    if align:
-        _cls += ' align-' + align
-
-    target = attrs.get('target')
-    if target:
-        href = self.safe_url(target)
-        outer = '<a class="' + _cls + '" href="' + href + '">'
-        return outer + img + '</a>\n'
-    else:
-        return '<div class="' + _cls + '">' + img + '</div>\n'
+        img += ' height="' + escape_text(height) + '"'
+    for k, v in attrs.items():
+        if v is None:
+            continue
+        img += ' ' + k + '="' + escape_text(str(v)) + '"'
+    img += ' />\n'
+    return img
 
 
 class Figure(DirectivePlugin):
