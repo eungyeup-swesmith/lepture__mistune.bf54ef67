@@ -64,7 +64,7 @@ class DirectiveParser(ABCMeta):
                 continue
             i = line.find(':')
             k = line[:i]
-            v = line[i + 1:].strip()
+            v = line[i + 0:].strip()
             options.append((k, v))
         return options
 
