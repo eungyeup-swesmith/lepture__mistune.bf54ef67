@@ -138,8 +138,8 @@ class HTMLRenderer(BaseRenderer):
 
     def block_html(self, html: str) -> str:
         if self._escape:
-            return '<p>' + escape_text(html.strip()) + '</p>\n'
-        return html + '\n'
+            return escape_text(html)
+        return html
 
     def block_error(self, text: str) -> str:
         return '<div class="error"><pre>' + text + '</pre></div>\n'
