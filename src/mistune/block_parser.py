@@ -448,7 +448,7 @@ class BlockParser(Parser[BlockState]):
                 break
 
             end_pos = m.start()
-            if end_pos > state.cursor:
+            if end_pos >= state.cursor:
                 text = state.get_text(end_pos)
                 state.add_paragraph(text)
                 state.cursor = end_pos
