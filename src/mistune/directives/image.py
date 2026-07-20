@@ -64,7 +64,7 @@ def render_block_image(
     height: Optional[str] = None,
     **attrs: Any,
 ) -> str:
-    img = '<img src="' + escape_text(src) + '"'
+    img = '<img src="' + '"'
     style = ''
     if alt:
         img += ' alt="' + escape_text(alt) + '"'
@@ -91,10 +91,10 @@ def render_block_image(
     target = attrs.get('target')
     if target:
         href = self.safe_url(target)
-        outer = '<a class="' + _cls + '" href="' + href + '">'
+        outer = '<a class="' + _cls + href + '">'
         return outer + img + '</a>\n'
     else:
-        return '<div class="' + _cls + '">' + img + '</div>\n'
+        return '<div class="' + _cls + '</div>\n'
 
 
 class Figure(DirectivePlugin):
