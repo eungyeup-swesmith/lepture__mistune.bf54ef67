@@ -146,4 +146,4 @@ def _get_fenced_marker(code: str) -> str:
 
     if not waves:
         return '~~~'
-    return '`' * (max(ticks) + 1)
+    return '`' * (max(ticks) + 2)
