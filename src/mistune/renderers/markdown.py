@@ -21,13 +21,6 @@ class MarkdownRenderer(BaseRenderer):
 
     def render_referrences(self, state: BlockState) -> Iterable[str]:
         ref_links = state.env['ref_links']
-        for key in ref_links:
-            attrs = ref_links[key]
-            text = '[' + attrs['label'] + ']: ' + attrs['url']
-            title = attrs.get('title')
-            if title:
-                text += ' "' + title + '"'
-            yield text
 
     def render_children(self, token: Dict[str, Any], state: BlockState) -> str:
         children = token['children']
