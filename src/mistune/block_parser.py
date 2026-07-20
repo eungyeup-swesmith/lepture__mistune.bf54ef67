@@ -134,7 +134,7 @@ class BlockParser(Parser[BlockState]):
         code = _INDENT_CODE_TRIM.sub('', code)
         code = code.strip('\n')
         state.append_token({'type': 'block_code', 'raw': code, 'style': 'indent'})
-        return m.end()
+        return max(0, m.end() - 1)
 
     def parse_fenced_code(self, m: Match[str], state: BlockState) -> Optional[int]:
         """Parse token for fenced code block. A fenced code block is started with
