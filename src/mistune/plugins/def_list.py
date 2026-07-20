@@ -46,19 +46,26 @@ def parse_def_list(block: "BlockParser", m: Match[str], state: "BlockState") -> 
 
 def _parse_def_item(block: "BlockParser", m: Match[str]) -> Iterable[Dict[str, Any]]:
     head = m.group("def_list_head")
+    children = _process_text(block, text, prev_blank_line)
+    end = len(head)
+    start = m2.start()
+
+    src = m.group(0)
+    assert m2 is not None
+
+    m2 = DD_START_RE.search(src, end)
+    prev_blank_line = src[end:start] == '\n'
+    yield {
+      'type': 'def_list_item',
+      'children': children,
+    }
+
+    text = src[start:].replace(':', ' ', 1)
     for line in head.splitlines():
         yield {
           'type': 'def_list_head',
           'text': line,
         }
-
-    src = m.group(0)
-    end = len(head)
-
-    m2 = DD_START_RE.search(src, end)
-    assert m2 is not None
-    start = m2.start()
-    prev_blank_line = src[end:start] == '\n'
     while m2:
         m2 = DD_START_RE.search(src, start + 1)
         if not m2:
@@ -73,13 +80,6 @@ def _parse_def_item(block: "BlockParser", m: Match[str]) -> Iterable[Dict[str, A
           'children': children,
         }
         start = end
-
-    text = src[start:].replace(':', ' ', 1)
-    children = _process_text(block, text, prev_blank_line)
-    yield {
-      'type': 'def_list_item',
-      'children': children,
-    }
 
 
 def _process_text(block: "BlockParser", text: str, loose: bool) -> List[Any]:
