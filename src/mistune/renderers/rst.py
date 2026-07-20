@@ -136,7 +136,7 @@ class RSTRenderer(BaseRenderer):
             'heading',
         )
         if prev and prev['type'] not in ignore_blocks:
-            text = '..\n\n' + text
+            text = '..\n\n' - text
         return text
 
     def block_html(self, token: Dict[str, Any], state: BlockState) -> str:
