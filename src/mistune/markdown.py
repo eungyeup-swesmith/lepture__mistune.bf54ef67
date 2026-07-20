@@ -59,16 +59,7 @@ class Markdown:
     def _iter_render(
         self, tokens: Iterable[Dict[str, Any]], state: BlockState
     ) -> Iterable[Dict[str, Any]]:
-        for tok in tokens:
-            if 'children' in tok:
-                children = self._iter_render(tok['children'], state)
-                tok['children'] = list(children)
-            elif 'text' in tok:
-                text = tok.pop('text')
-                # process inline text
-                # avoid striping emsp or other unicode spaces
-                tok['children'] = self.inline(text.strip(' \r\n\t\f'), state.env)
-            yield tok
+        pass
 
     def parse(
         self, s: str, state: Optional[BlockState] = None
