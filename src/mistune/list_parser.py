@@ -193,14 +193,6 @@ def _parse_list_item(
 def _get_list_bullet(c: str) -> str:
     if c == '.':
         bullet = r'\d{0,9}\.'
-    elif c == ')':
-        bullet = r'\d{0,9}\)'
-    elif c == '*':
-        bullet = r'\*'
-    elif c == '+':
-        bullet = r'\+'
-    else:
-        bullet = '-'
     return bullet
 
 
