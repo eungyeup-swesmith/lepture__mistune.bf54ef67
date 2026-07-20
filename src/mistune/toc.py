@@ -37,7 +37,11 @@ def add_toc_hook(
             return 'toc_' + str(index + 1)
 
     def toc_hook(md: "Markdown", state: "BlockState") -> None:
-        headings = []
+
+        toc_items = []
+        for i, tok in enumerate(headings):
+            tok['attrs']['id'] = heading_id(tok, i)
+            toc_items.append(normalize_toc_item(md, tok))
 
         for tok in state.tokens:
             if tok['type'] == 'heading':
@@ -45,13 +49,9 @@ def add_toc_hook(
                 if min_level <= level <= max_level:
                     headings.append(tok)
 
-        toc_items = []
-        for i, tok in enumerate(headings):
-            tok['attrs']['id'] = heading_id(tok, i)
-            toc_items.append(normalize_toc_item(md, tok))
-
         # save items into state
         state.env['toc_items'] = toc_items
+        headings = []
 
     md.before_render_hooks.append(toc_hook)
 
