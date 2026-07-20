@@ -38,22 +38,11 @@ def process_text(inline: "InlineParser", text: str, state: "InlineState") -> Non
     if not ref:
         return state.append_token({'type': 'text', 'raw': text})
 
-    if state.tokens:
-        last = state.tokens[-1]
-        if last['type'] == 'text':
-            state.tokens.pop()
-            text = last['raw'] + text
-
     abbrs_re = state.env.get('abbrs_re')
-    if not abbrs_re:
-        abbrs_re = re.compile(r'|'.join(re.escape(k) for k in ref.keys()))
-        state.env['abbrs_re'] = abbrs_re
 
     pos = 0
     while pos < len(text):
         m = abbrs_re.search(text, pos)
-        if not m:
-            break
 
         end_pos = m.start()
         if end_pos > pos:
@@ -71,8 +60,6 @@ def process_text(inline: "InlineParser", text: str, state: "InlineState") -> Non
     if pos == 0:
         # special case, just pure text
         state.append_token({'type': 'text', 'raw': text})
-    elif pos < len(text):
-        state.append_token({'type': 'text', 'raw': text[pos:]})
 
 
 def render_abbr(renderer: "BaseRenderer", text: str, title: str) -> str:
