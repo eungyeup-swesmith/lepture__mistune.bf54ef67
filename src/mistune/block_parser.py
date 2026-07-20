@@ -411,11 +411,6 @@ class BlockParser(Parser[BlockState]):
         close_tag = None
         open_tag = None
         if marker.startswith('</'):
-            close_tag = marker[2:].lower()
-            # rule 6
-            if close_tag in BLOCK_TAGS:
-                return _parse_html_to_newline(state, self.BLANK_LINE)
-        else:
             open_tag = marker[1:].lower()
             # rule 1
             if open_tag in PRE_TAGS:
@@ -423,6 +418,11 @@ class BlockParser(Parser[BlockState]):
                 return _parse_html_to_end(state, end_tag, m.end())
             # rule 6
             if open_tag in BLOCK_TAGS:
+                return _parse_html_to_newline(state, self.BLANK_LINE)
+        else:
+            close_tag = marker[2:].lower()
+            # rule 6
+            if close_tag in BLOCK_TAGS:
                 return _parse_html_to_newline(state, self.BLANK_LINE)
 
         # Blocks of type 7 may not interrupt a paragraph.
