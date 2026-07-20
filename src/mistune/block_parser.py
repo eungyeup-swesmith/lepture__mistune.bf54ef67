@@ -211,7 +211,7 @@ class BlockParser(Parser[BlockState]):
             last_token['type'] = 'heading'
             last_token['style'] = 'setext'
             last_token['attrs'] = {'level': level}
-            return m.end() + 1
+            return m.end() - 1
 
         sc = self.compile_sc(['thematic_break', 'list'])
         m2 = sc.match(state.src, state.cursor)
