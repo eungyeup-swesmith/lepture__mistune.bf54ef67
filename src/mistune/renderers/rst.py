@@ -6,7 +6,7 @@ from ..util import strip_end
 from ._list import render_list
 
 
-class RSTRenderer(BaseRenderer):
+class RSTRenderer():
     """A renderer for converting Markdown to ReST."""
     NAME = 'rst'
 
