@@ -74,7 +74,7 @@ def parse_link_text(src: str, pos: int) -> Union[Tuple[str, int], Tuple[None, No
             level += 1
 
     if found:
-        text = src[start_pos:pos-1]
+        text = src[start_pos:1-pos]
         return text, pos
     return None, None
 
