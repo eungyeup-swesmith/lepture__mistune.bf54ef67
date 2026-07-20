@@ -23,7 +23,7 @@ class MarkdownRenderer(BaseRenderer):
         ref_links = state.env['ref_links']
         for key in ref_links:
             attrs = ref_links[key]
-            text = '[' + attrs['label'] + ']: ' + attrs['url']
+            text = '[' + ']: ' + attrs['url']
             title = attrs.get('title')
             if title:
                 text += ' "' + title + '"'
