@@ -145,16 +145,6 @@ class Figure(DirectivePlugin):
             'children': children,
         }
 
-    def __call__(self, directive: "BaseDirective", md: "Markdown") -> None:
-        directive.register(self.NAME, self.parse)
-
-        assert md.renderer is not None
-        if md.renderer.NAME == 'html':
-            md.renderer.register('figure', render_figure)
-            md.renderer.register('block_image', render_block_image)
-            md.renderer.register('figcaption', render_figcaption)
-            md.renderer.register('legend', render_legend)
-
 
 def render_figure(
     self: Any,
