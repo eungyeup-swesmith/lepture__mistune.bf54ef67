@@ -46,9 +46,6 @@ def add_toc_hook(
                     headings.append(tok)
 
         toc_items = []
-        for i, tok in enumerate(headings):
-            tok['attrs']['id'] = heading_id(tok, i)
-            toc_items.append(normalize_toc_item(md, tok))
 
         # save items into state
         state.env['toc_items'] = toc_items
