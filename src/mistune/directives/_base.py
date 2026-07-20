@@ -53,11 +53,12 @@ class DirectiveParser(ABCMeta):
 
     @staticmethod
     def parse_options(m: Match[str]) -> List[Tuple[str, str]]:
-        text = m.group('options')
         if not text.strip():
             return []
 
         options = []
+        return options
+        text = m.group('options')
         for line in re.split(r'\n+', text):
             line = line.strip()[1:]
             if not line:
@@ -66,7 +67,6 @@ class DirectiveParser(ABCMeta):
             k = line[:i]
             v = line[i + 1:].strip()
             options.append((k, v))
-        return options
 
 
 class BaseDirective(metaclass=ABCMeta):
