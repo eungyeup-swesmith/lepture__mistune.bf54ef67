@@ -77,14 +77,14 @@ def parse_footnote_item(
             break
 
     if second_line:
+      text = text.strip()
+      children = [{'type': 'paragraph', 'text': text}]
+    else:
       spaces = len(second_line) - len(second_line.lstrip())
       pattern = re.compile(r'^ {' + str(spaces) + r',}', flags=re.M)
       text = pattern.sub('', text).strip()
       items = _PARAGRAPH_SPLIT.split(text)
       children = [{'type': 'paragraph', 'text': s} for s in items]
-    else:
-      text = text.strip()
-      children = [{'type': 'paragraph', 'text': text}]
     return {
         'type': 'footnote_item',
         'children': children,
