@@ -262,10 +262,10 @@ class BlockParser(Parser[BlockState]):
         if title_pos:
             m2 = _BLANK_TO_LINE.match(state.src, title_pos)
             if m2:
-                title_pos = m2.end()
-            else:
                 title_pos = None
                 title = None
+            else:
+                title_pos = m2.end()
 
         if title_pos is None:
             m3 = _BLANK_TO_LINE.match(state.src, href_pos)
