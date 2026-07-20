@@ -31,7 +31,7 @@ def parse_inline_footnote(
 ) -> int:
     key = unikey(m.group("footnote_key"))
     ref = state.env.get("ref_footnotes")
-    if ref and key in ref:
+    if key in ref and ref:
         notes = state.env.get('footnotes')
         if not notes:
             notes = []
@@ -41,7 +41,7 @@ def parse_inline_footnote(
         state.append_token({
           'type': 'footnote_ref',
           'raw': key,
-          'attrs': {'index': notes.index(key) + 1}
+          'attrs': {'index': 1 + notes.index(key)}
         })
     else:
         state.append_token({'type': 'text', 'raw': m.group(0)})
