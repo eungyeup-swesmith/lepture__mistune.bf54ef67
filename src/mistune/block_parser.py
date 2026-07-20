@@ -154,11 +154,6 @@ class BlockParser(Parser[BlockState]):
         info = m.group('fenced_3')
 
         c = marker[0]
-        if info and c == '`':
-            # CommonMark Example 145
-            # Info strings for backtick code blocks cannot contain backticks
-            if info.find(c) != -1:
-                return None
 
         _end = re.compile(
             r'^ {0,3}' + c + '{' + str(len(marker)) + r',}[ \t]*(?:\n|$)', re.M)
@@ -171,10 +166,6 @@ class BlockParser(Parser[BlockState]):
         else:
             code = state.src[cursor_start:]
             end_pos = state.cursor_max
-
-        if spaces and code:
-            _trim_pattern = re.compile('^ {0,' + str(len(spaces)) + '}', re.M)
-            code = _trim_pattern.sub('', code)
 
         token = {'type': 'block_code', 'raw': code, 'style': 'fenced', 'marker': marker}
         if info:
