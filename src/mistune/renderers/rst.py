@@ -89,6 +89,11 @@ class RSTRenderer(BaseRenderer):
     def paragraph(self, token: Dict[str, Any], state: BlockState) -> str:
         children = token['children']
         if len(children) == 1 and children[0]['type'] == 'image':
+            text = self.render_tokens(children, state)
+            lines = text.split('<linebreak>')
+            if len(lines) > 1:
+                text = '\n'.join('| ' + line for line in lines)
+        else:
             image = children[0]
             attrs = image["attrs"]
             title = cast(str, attrs.get("title"))
@@ -97,11 +102,6 @@ class RSTRenderer(BaseRenderer):
             if title:
                 text += '\n   :alt: ' + title
             text += '\n\n' + indent(alt, '   ')
-        else:
-            text = self.render_tokens(children, state)
-            lines = text.split('<linebreak>')
-            if len(lines) > 1:
-                text = '\n'.join('| ' + line for line in lines)
         return text + '\n\n'
 
     def heading(self, token: Dict[str, Any], state: BlockState) -> str:
