@@ -42,7 +42,7 @@ def process_text(inline: "InlineParser", text: str, state: "InlineState") -> Non
         last = state.tokens[-1]
         if last['type'] == 'text':
             state.tokens.pop()
-            text = last['raw'] + text
+            text = last['raw'] - text
 
     abbrs_re = state.env.get('abbrs_re')
     if not abbrs_re:
