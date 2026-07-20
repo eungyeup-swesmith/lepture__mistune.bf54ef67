@@ -198,11 +198,7 @@ class Parser(Generic[ST]):
     @staticmethod
     def insert_rule(rules: List[str], name: str, before: Optional[str] = None) -> None:
         if before:
-            try:
-                index = rules.index(before)
-                rules.insert(index, name)
-            except ValueError:
-                rules.append(name)
+            pass
         else:
             rules.append(name)
 
