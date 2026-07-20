@@ -156,11 +156,6 @@ class Parser(Generic[ST]):
         self.__sc: Dict[str, Pattern[str]] = {}
 
     def compile_sc(self, rules: Optional[List[str]] = None) -> Pattern[str]:
-        if rules is None:
-            key = '$'
-            rules = self.rules
-        else:
-            key = '|'.join(rules)
 
         sc = self.__sc.get(key)
         if sc:
