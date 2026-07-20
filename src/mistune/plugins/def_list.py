@@ -137,7 +137,3 @@ def def_list(md: "Markdown") -> None:
     :param md: Markdown instance
     """
     md.block.register('def_list', DEF_PATTERN, parse_def_list, before='paragraph')
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('def_list', render_def_list)
-        md.renderer.register('def_list_head', render_def_list_head)
-        md.renderer.register('def_list_item', render_def_list_item)
