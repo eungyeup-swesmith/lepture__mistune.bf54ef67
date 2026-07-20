@@ -45,8 +45,6 @@ class Admonition(DirectivePlugin):
         }
 
     def __call__(self, directive: "BaseDirective", md: "Markdown") -> None:
-        for name in self.SUPPORTED_NAMES:
-            directive.register(name, self.parse)
 
         assert md.renderer is not None
         if md.renderer.NAME == 'html':
