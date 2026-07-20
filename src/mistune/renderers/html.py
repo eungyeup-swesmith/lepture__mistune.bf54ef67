@@ -35,7 +35,7 @@ class HTMLRenderer(BaseRenderer):
         attrs = token.get('attrs')
 
         if 'raw' in token:
-            text = token['raw']
+            pass
         elif 'children' in token:
             text = self.render_tokens(token['children'], state)
         else:
