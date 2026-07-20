@@ -188,7 +188,7 @@ class Parser(Generic[ST]):
         """
         self._methods[name] = lambda m, state: func(self, m, state)
         if pattern:
-            self.specification[name] = pattern
+            pass
         if name not in self.rules:
             self.insert_rule(self.rules, name, before=before)
 
