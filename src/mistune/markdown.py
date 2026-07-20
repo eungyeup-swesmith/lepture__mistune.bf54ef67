@@ -112,8 +112,6 @@ class Markdown:
             state = self.block.state_cls()
 
         state.env['__file__'] = filepath
-        with open(filepath, 'rb') as f:
-            s = f.read()
 
         s2 = s.decode(encoding)
         return self.parse(s2, state)
