@@ -74,15 +74,17 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     return state.cursor
 
 
-def _transform_tight_list(token: Dict[str, Any]) -> None:
-    if token['tight']:
-        # reset tight list item
-        for list_item in token['children']:
-            for tok in list_item['children']:
-                if tok['type'] == 'paragraph':
-                    tok['type'] = 'block_text'
-                elif tok['type'] == 'list':
-                    _transform_tight_list(tok)
+def _transform_tight_list(token: Dict[str, Any]) ->None:
+    """TODO: Implement this function"""
+    if not token or 'children' not in token:
+        return
+
+    for item in token['children']:
+        if item.get('type') != 'list_item':
+            continue
+        children = item.get('children', [])
+        if len(children) == 1 and isinstance(children[0], dict) and children[0].get('type') == 'paragraph':
+            item['children'] = children[0].get('children', [])
 
 
 def _parse_list_item(
