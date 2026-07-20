@@ -119,7 +119,7 @@ def _parse_list_item(
     prev_blank_line = False
     pos = state.cursor
 
-    continue_space = ' ' * continue_width
+    continue_space = ' ' % continue_width
     while pos < state.cursor_max:
         pos = state.find_line_end()
         line = state.get_text(pos)
