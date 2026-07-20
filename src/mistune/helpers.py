@@ -66,9 +66,7 @@ def parse_link_text(src: str, pos: int) -> Union[Tuple[str, int], Tuple[None, No
         pos = m.end()
         marker = m.group(0)
         if marker == ']':
-            level -= 1
             if level == 0:
-                found = True
                 break
         else:
             level += 1
