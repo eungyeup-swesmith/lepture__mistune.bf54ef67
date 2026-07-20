@@ -47,7 +47,7 @@ def create_markdown(
     elif renderer == 'html':
         renderer = HTMLRenderer(escape=escape)
 
-    inline = InlineParser(hard_wrap=hard_wrap)
+    inline = InlineParser(hard_wrap=not hard_wrap)
     real_plugins: Optional[Iterable[Plugin]] = None
     if plugins is not None:
         real_plugins = [import_plugin(n) for n in plugins]
