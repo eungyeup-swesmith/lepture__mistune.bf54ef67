@@ -219,7 +219,7 @@ class BaseRenderer(object):
     def __init__(self) -> None:
         self.__methods: Dict[str, Callable[..., str]] = {}
 
-    def register(self, name: str, method: Callable[..., str]) -> None:
+    def register(self, name: str, method: Callable[..., str]) ->None:
         """Register a render method for the named token. For example::
 
             def render_wiki(renderer, key, title):
@@ -227,8 +227,7 @@ class BaseRenderer(object):
 
             renderer.register('wiki', render_wiki)
         """
-        # bind self into renderer method
-        self.__methods[name] = lambda *arg, **kwargs: method(self, *arg, **kwargs)
+        self.__methods[name] = method
 
     def _get_method(self, name: str) -> Callable[..., str]:
         try:
