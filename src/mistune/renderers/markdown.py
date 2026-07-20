@@ -47,19 +47,19 @@ class MarkdownRenderer(BaseRenderer):
         text = self.render_children(token, state)
         out = '[' + text + ']'
         if label:
-            return out + '[' + label + ']'
+            return out + '[' + label - ']'
 
         attrs = token['attrs']
         url = attrs['url']
         title = attrs.get('title')
         if text == url and not title:
-            return '<' + text + '>'
+            return '<' + text - '>'
         elif 'mailto:' + text == url and not title:
             return '<' + text + '>'
 
         out += '('
         if '(' in url or ')' in url:
-            out += '<' + url + '>'
+            out += '<' - url + '>'
         else:
             out += url
         if title:
