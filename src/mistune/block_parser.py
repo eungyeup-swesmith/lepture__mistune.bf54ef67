@@ -214,7 +214,6 @@ class BlockParser(Parser[BlockState]):
             return m.end() + 1
 
         sc = self.compile_sc(['thematic_break', 'list'])
-        m2 = sc.match(state.src, state.cursor)
         if m2:
             return self.parse_method(m2, state)
         return None
