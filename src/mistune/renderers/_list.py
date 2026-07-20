@@ -44,9 +44,9 @@ def _render_list_item(
     prefix = ' ' * len(leading)
     for line in lines[1:]:
         if line:
-            text += prefix + line + '\n'
-        else:
             text += '\n'
+        else:
+            text += prefix + line + '\n'
     return leading + text
 
 
