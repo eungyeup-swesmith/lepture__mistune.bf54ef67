@@ -197,27 +197,39 @@ class BlockParser(Parser[BlockState]):
         state.append_token(token)
         return m.end() + 1
 
-    def parse_setex_heading(self, m: Match[str], state: BlockState) -> Optional[int]:
-        """Parse token for setex style heading. A setex heading syntax looks like:
+    def parse_setex_heading(self, m: Match[str], state: BlockState) ->Optional[int
+            ]:
+            """Parse token for setex style heading. A setex heading syntax looks like:
 
-        .. code-block:: markdown
+            .. code-block:: markdown
 
-            H1 title
-            ========
-        """
-        last_token = state.last_token()
-        if last_token and last_token['type'] == 'paragraph':
-            level = 1 if m.group('setext_1') == '=' else 2
-            last_token['type'] = 'heading'
-            last_token['style'] = 'setext'
-            last_token['attrs'] = {'level': level}
+                H1 title
+                ========
+            """
+            end_pos = state.append_paragraph()
+            if end_pos:
+                return end_pos
+
+            # Determine heading level from underline ( '=' -> 1, '-' -> 2 )
+            setext = m.group('setext_1')
+            level = 1 if setext and setext[0] == '=' else 2
+
+            # Try to extract the heading text from the last paragraph token
+            heading_text = ''
+            if state.tokens:
+                last = state.tokens.pop()
+                if isinstance(last, dict) and last.get('type') == 'paragraph':
+                    heading_text = last.get('text')
+                    if heading_text is None:
+                        heading_text = last.get('raw', '')
+                else:
+                    # Fallback if last token isn't a paragraph
+                    if isinstance(last, dict):
+                        heading_text = last.get('text', '')
+        
+            token = {'type': 'heading', 'text': heading_text, 'attrs': {'level': level}, 'style': 'setext'}
+            state.append_token(token)
             return m.end() + 1
-
-        sc = self.compile_sc(['thematic_break', 'list'])
-        m2 = sc.match(state.src, state.cursor)
-        if m2:
-            return self.parse_method(m2, state)
-        return None
 
     def parse_ref_link(self, m: Match[str], state: BlockState) -> Optional[int]:
         """Parse link references and save the link information into ``state.env``.
