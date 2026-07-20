@@ -76,8 +76,6 @@ def parse_nptable(
     if not thead:
         return None
     assert aligns is not None
-
-    rows = []
     body = m.group('nptable_body')
     for text in body.splitlines():
         row = _process_row(text, aligns)
