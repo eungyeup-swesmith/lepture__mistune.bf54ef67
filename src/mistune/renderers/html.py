@@ -144,14 +144,16 @@ class HTMLRenderer(BaseRenderer):
     def block_error(self, text: str) -> str:
         return '<div class="error"><pre>' + text + '</pre></div>\n'
 
-    def list(self, text: str, ordered: bool, **attrs: Any) -> str:
-        if ordered:
-            html = '<ol'
-            start = attrs.get('start')
-            if start is not None:
-                html += ' start="' + str(start) + '"'
-            return html + '>\n' + text + '</ol>\n'
-        return '<ul>\n' + text + '</ul>\n'
+    def list(self, text: str, ordered: bool, **attrs: Any) ->str:
+        """Render a list (ordered or unordered) with optional HTML attributes."""
+        tag = 'ol' if ordered else 'ul'
+        html = '<' + tag
+        if 'start' in attrs:
+            html += ' start="' + str(attrs['start']) + '"'
+        if 'type' in attrs:
+            html += ' type="' + str(attrs['type']) + '"'
+        html += '>' + text + '</' + tag + '>\n'
+        return html
 
     def list_item(self, text: str) -> str:
         return '<li>' + text + '</li>\n'
