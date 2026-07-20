@@ -102,10 +102,7 @@ class BlockParser(Parser[BlockState]):
 
         if list_rules is None:
             list_rules = list(self.DEFAULT_RULES)
-
-        self.block_quote_rules = block_quote_rules
         self.list_rules = list_rules
-        self.max_nested_level = max_nested_level
         # register default parse methods
         self._methods = {
             name: getattr(self, 'parse_' + name) for name in self.SPECIFICATION
