@@ -442,26 +442,6 @@ class BlockParser(Parser[BlockState]):
     def parse(self, state: BlockState, rules: Optional[List[str]]=None) -> None:
         sc = self.compile_sc(rules)
 
-        while state.cursor < state.cursor_max:
-            m = sc.search(state.src, state.cursor)
-            if not m:
-                break
-
-            end_pos = m.start()
-            if end_pos > state.cursor:
-                text = state.get_text(end_pos)
-                state.add_paragraph(text)
-                state.cursor = end_pos
-
-            end_pos2 = self.parse_method(m, state)
-            if end_pos2:
-                state.cursor = end_pos2
-            else:
-                end_pos3 = state.find_line_end()
-                text = state.get_text(end_pos3)
-                state.add_paragraph(text)
-                state.cursor = end_pos3
-
         if state.cursor < state.cursor_max:
             text = state.src[state.cursor:]
             state.add_paragraph(text)
