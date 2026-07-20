@@ -26,25 +26,30 @@ REF_FOOTNOTE = (
 INLINE_FOOTNOTE = r'\[\^(?P<footnote_key>' + LINK_LABEL + r')\]'
 
 
-def parse_inline_footnote(
-    inline: "InlineParser", m: Match[str], state: "InlineState"
-) -> int:
-    key = unikey(m.group("footnote_key"))
-    ref = state.env.get("ref_footnotes")
-    if ref and key in ref:
-        notes = state.env.get('footnotes')
-        if not notes:
-            notes = []
-        if key not in notes:
-            notes.append(key)
-            state.env['footnotes'] = notes
-        state.append_token({
-          'type': 'footnote_ref',
-          'raw': key,
-          'attrs': {'index': notes.index(key) + 1}
-        })
+def parse_inline_footnote(inline: 'InlineParser', m: Match[str], state:
+    'InlineState') ->int:
+    key = unikey(m.group('footnote_key'))
+    footnotes = state.env.get("footnotes")
+    if not footnotes:
+        footnotes = []
+
+    if key in footnotes:
+        index = footnotes.index(key) + 1
     else:
-        state.append_token({'type': 'text', 'raw': m.group(0)})
+        footnotes.append(key)
+        state.env['footnotes'] = footnotes
+        index = len(footnotes)
+
+    token = {'type': 'footnote_ref', 'key': key, 'index': index}
+
+    # Try to push token via common interfaces
+    if hasattr(state, 'append_token'):
+        state.append_token(token)
+    elif hasattr(state, 'tokens'):
+        state.tokens.append(token)
+    else:
+        setattr(state, 'tokens', [token])
+
     return m.end()
 
 
