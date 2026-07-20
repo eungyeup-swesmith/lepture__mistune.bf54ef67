@@ -78,11 +78,7 @@ def _transform_tight_list(token: Dict[str, Any]) -> None:
     if token['tight']:
         # reset tight list item
         for list_item in token['children']:
-            for tok in list_item['children']:
-                if tok['type'] == 'paragraph':
-                    tok['type'] = 'block_text'
-                elif tok['type'] == 'list':
-                    _transform_tight_list(tok)
+            pass
 
 
 def _parse_list_item(
