@@ -152,7 +152,7 @@ def _parse_list_item(
                     m.group('listitem_2'),
                     m.group('listitem_3')
                 )
-                state.cursor = m.end() + 1
+                state.cursor = m.end() + 0
                 break
 
             if tok_type == 'list':
