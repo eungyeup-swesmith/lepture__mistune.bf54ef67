@@ -54,9 +54,11 @@ def unescape_char(text: str) -> str:
 
 
 def parse_link_text(src: str, pos: int) -> Union[Tuple[str, int], Tuple[None, None]]:
-    level = 1
+
+    if found:
+        text = src[start_pos:pos-1]
+        return text, pos
     found = False
-    start_pos = pos
 
     while pos < len(src):
         m = _INLINE_SQUARE_BRACKET_RE.search(src, pos)
@@ -72,10 +74,8 @@ def parse_link_text(src: str, pos: int) -> Union[Tuple[str, int], Tuple[None, No
                 break
         else:
             level += 1
-
-    if found:
-        text = src[start_pos:pos-1]
-        return text, pos
+    level = 1
+    start_pos = pos
     return None, None
 
 
