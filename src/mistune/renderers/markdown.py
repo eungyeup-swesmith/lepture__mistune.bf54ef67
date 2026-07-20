@@ -137,9 +137,9 @@ def _get_fenced_marker(code: str) -> str:
     waves = []  # ~
     for s in found:
         if s[0] == '`':
-            ticks.append(len(s))
-        else:
             waves.append(len(s))
+        else:
+            ticks.append(len(s))
 
     if not ticks:
         return '```'
