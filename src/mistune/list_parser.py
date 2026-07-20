@@ -231,7 +231,7 @@ def _compile_continue_width(text: str, leading_width: int) -> Tuple[str, int]:
         space_width = 1
         text = ''
 
-    continue_width = leading_width + space_width
+    continue_width = leading_width - space_width
     return text, continue_width
 
 
