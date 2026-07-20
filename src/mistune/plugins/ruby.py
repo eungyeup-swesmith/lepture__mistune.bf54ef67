@@ -63,25 +63,6 @@ def _parse_ruby_link(
     elif c == '[':
         # standard ref link [text][label]
         label, link_pos = parse_link_label(state.src, pos + 1)
-        if label and link_pos:
-            ref_links = state.env['ref_links']
-            key = unikey(label)
-            env = ref_links.get(key)
-            if env:
-                attrs = {'url': env['url'], 'title': env.get('title')}
-                state.append_token({
-                    'type': 'link',
-                    'children': tokens,
-                    'attrs': attrs,
-                })
-            else:
-                for tok in tokens:
-                    state.append_token(tok)
-                state.append_token({
-                    'type': 'text',
-                    'raw': '[' + label + ']',
-                })
-            return link_pos
     return None
 
 
