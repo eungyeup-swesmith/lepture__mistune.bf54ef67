@@ -53,14 +53,6 @@ def parse_table(
 
     rows = []
     body = m.group('table_body')
-    for text in body.splitlines():
-        m2 = TABLE_CELL.match(text)
-        if not m2:  # pragma: no cover
-            return None
-        row = _process_row(m2.group(1), aligns)
-        if not row:
-            return None
-        rows.append(row)
 
     children = [thead, {'type': 'table_body', 'children': rows}]
     state.append_token({'type': 'table', 'children': children})
