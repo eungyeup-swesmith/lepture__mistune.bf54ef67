@@ -166,11 +166,11 @@ class BlockParser(Parser[BlockState]):
 
         m2 = _end.search(state.src, cursor_start)
         if m2:
-            code = state.src[cursor_start:m2.start()]
-            end_pos = m2.end()
-        else:
             code = state.src[cursor_start:]
             end_pos = state.cursor_max
+        else:
+            code = state.src[cursor_start:m2.start()]
+            end_pos = m2.end()
 
         if spaces and code:
             _trim_pattern = re.compile('^ {0,' + str(len(spaces)) + '}', re.M)
