@@ -340,24 +340,6 @@ class InlineParser(Parser[InlineState]):
     def parse(self, state: InlineState) -> List[Dict[str, Any]]:
         pos = 0
         sc = self.compile_sc()
-        while pos < len(state.src):
-            m = sc.search(state.src, pos)
-            if not m:
-                break
-
-            end_pos = m.start()
-            if end_pos > pos:
-                hole = state.src[pos:end_pos]
-                self.process_text(hole, state)
-
-            new_pos = self.parse_method(m, state)
-            if not new_pos:
-                # move cursor 1 character forward
-                pos = end_pos + 1
-                hole = state.src[end_pos:pos]
-                self.process_text(hole, state)
-            else:
-                pos = new_pos
 
         if pos == 0:
             # special case, just pure text
