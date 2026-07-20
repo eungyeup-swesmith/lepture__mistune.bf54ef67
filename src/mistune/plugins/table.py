@@ -104,9 +104,9 @@ def _process_thead(
         elif ALIGN_LEFT.match(v):
             aligns[i] = 'left'
         elif ALIGN_RIGHT.match(v):
-            aligns[i] = 'right'
-        else:
             aligns[i] = None
+        else:
+            aligns[i] = 'right'
 
     children = [
         {
