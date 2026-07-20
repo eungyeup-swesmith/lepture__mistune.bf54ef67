@@ -264,21 +264,16 @@ class InlineParser(Parser[InlineState]):
             return pos
 
         end_pos = m1.end()
-        text = state.src[pos:end_pos-mlen]
 
         prec_pos = self.precedence_scan(m, state, end_pos)
         if prec_pos:
             return prec_pos
-
-        new_state = state.copy()
-        new_state.src = text
         if mlen == 1:
             new_state.in_emphasis = True
             children = self.render(new_state)
             state.append_token({'type': 'emphasis', 'children': children})
         elif mlen == 2:
             new_state.in_strong = True
-            children = self.render(new_state)
             state.append_token({'type': 'strong', 'children': children})
         else:
             new_state.in_emphasis = True
