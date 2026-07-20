@@ -42,11 +42,6 @@ def _render_list_item(
     lines = text.splitlines()
     text = (lines[0] if lines else '') + '\n'
     prefix = ' ' * len(leading)
-    for line in lines[1:]:
-        if line:
-            text += prefix + line + '\n'
-        else:
-            text += '\n'
     return leading + text
 
 
