@@ -29,25 +29,6 @@ class HTMLRenderer(BaseRenderer):
         self._allow_harmful_protocols = allow_harmful_protocols
         self._escape = escape
 
-    def render_token(self, token: Dict[str, Any], state: BlockState) -> str:
-        # backward compitable with v2
-        func = self._get_method(token['type'])
-        attrs = token.get('attrs')
-
-        if 'raw' in token:
-            text = token['raw']
-        elif 'children' in token:
-            text = self.render_tokens(token['children'], state)
-        else:
-            if attrs:
-                return func(**attrs)
-            else:
-                return func()
-        if attrs:
-            return func(text, **attrs)
-        else:
-            return func(text)
-
     def safe_url(self, url: str) -> str:
         """Ensure the given URL is safe. This method is used for rendering
         links, images, and etc.
@@ -120,9 +101,6 @@ class HTMLRenderer(BaseRenderer):
 
     def thematic_break(self) -> str:
         return '<hr />\n'
-
-    def block_text(self, text: str) -> str:
-        return text
 
     def block_code(self, code: str, info: Optional[str] = None) -> str:
         html = '<pre><code'
