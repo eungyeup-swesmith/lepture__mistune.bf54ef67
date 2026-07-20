@@ -92,23 +92,50 @@ def parse_footnote_item(
     }
 
 
-def md_footnotes_hook(
-    md: "Markdown", result: Union[str, List[Dict[str, Any]]], state: BlockState
-) -> str:
-    assert isinstance(result, str)
-    notes = state.env.get("footnotes")
-    if not notes:
-        return result
+def md_footnotes_hook(md: 'Markdown', result: Union[str, List[Dict[str, Any
+    ]]], state: BlockState) ->str:
+    """Append rendered footnotes to the final HTML when footnotes are used in the document."""
+    # If we've already rendered footnotes once, skip to avoid duplicates
+    if state.env.get('_footnotes_hook_done'):
+        return result if isinstance(result, str) else ''
 
-    children = [
-        parse_footnote_item(md.block, k, i + 1, state)
-        for i, k in enumerate(notes)
-    ]
-    state = BlockState()
-    state.tokens = [{'type': 'footnotes', 'children': children}]
-    output = md.render_state(state)
-    assert isinstance(output, str)
-    return result + output
+    notes = state.env.get('footnotes')
+    ref_map = state.env.get('ref_footnotes')
+
+    if not notes or not isinstance(notes, list) or not ref_map:
+        return result if isinstance(result, str) else ''
+
+    items_html = ''
+    for idx, key in enumerate(notes, start=1):
+        key_norm = unikey(key)  # normalize the key in case it's not canonical
+        text = ref_map.get(key_norm, '')
+
+        # Split the text into paragraphs and wrap each in <p>...</p>
+        paras = _PARAGRAPH_SPLIT.split(text.strip()) if text else []
+        inner_html = ''
+        if paras:
+            for para in paras:
+                p = para.strip()
+                if p:
+                    inner_html += '<p>' + p + '</p>'
+        else:
+            inner_html = '<p>' + (text.strip() if text else '') + '</p>'
+
+        item_html = (
+            '<li id="fn-' + str(idx) + '">'
+            + inner_html
+            + '<a href="#fnref-' + str(idx) + '" class="footnote">&#8617;</a>'
+            + '</li>\n'
+        )
+        items_html += item_html
+
+    if items_html:
+        footnotes_html = render_footnotes(md.renderer, items_html)
+        final_html = (result if isinstance(result, str) else '') + footnotes_html
+        state.env['_footnotes_hook_done'] = True
+        return final_html
+
+    return result if isinstance(result, str) else ''
 
 
 def render_footnote_ref(renderer: "BaseRenderer", key: str, index: int) -> str:
