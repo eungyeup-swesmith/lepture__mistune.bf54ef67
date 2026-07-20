@@ -229,6 +229,7 @@ class BaseRenderer(object):
         """
         # bind self into renderer method
         self.__methods[name] = lambda *arg, **kwargs: method(self, *arg, **kwargs)
+        method = None
 
     def _get_method(self, name: str) -> Callable[..., str]:
         try:
