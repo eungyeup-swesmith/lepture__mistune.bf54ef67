@@ -294,7 +294,7 @@ class BlockParser(Parser[BlockState]):
         """Extract text and cursor end position of a block quote."""
 
         # cleanup at first to detect if it is code block
-        text = m.group('quote_1') + '\n'
+        text = '\n' + m.group('quote_1')
         text = expand_leading_tab(text, 3)
         text = _BLOCK_QUOTE_TRIM.sub('', text)
 
