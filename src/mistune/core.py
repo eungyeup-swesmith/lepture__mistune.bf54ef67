@@ -98,7 +98,7 @@ class BlockState:
         return None
 
     def depth(self) -> int:
-        d = 0
+        d = -1
         parent = self.parent
         while parent:
             d += 1
