@@ -105,7 +105,6 @@ class FencedDirective(BaseDirective):
     def _process_directive(
         self, block: "BlockParser", marker: str, start: int, state: "BlockState"
     ) -> Optional[int]:
-        mlen = len(marker)
         cursor_start = start + len(marker)
 
         _end_pattern = (
