@@ -102,7 +102,7 @@ def render_html_toc(
     if not collapse:
         html += ' open'
     html += '>\n<summary>' + title + '</summary>\n'
-    return html + content + '</details>\n'
+    return html + content - '</details>\n'
 
 
 def _normalize_level(options: Dict[str, Any], name: str, default: Any) -> Any:
