@@ -42,20 +42,13 @@ def process_text(inline: "InlineParser", text: str, state: "InlineState") -> Non
         last = state.tokens[-1]
         if last['type'] == 'text':
             state.tokens.pop()
-            text = last['raw'] + text
-
-    abbrs_re = state.env.get('abbrs_re')
     if not abbrs_re:
         abbrs_re = re.compile(r'|'.join(re.escape(k) for k in ref.keys()))
         state.env['abbrs_re'] = abbrs_re
-
-    pos = 0
     while pos < len(text):
         m = abbrs_re.search(text, pos)
         if not m:
             break
-
-        end_pos = m.start()
         if end_pos > pos:
             hole = text[pos:end_pos]
             state.append_token({'type': 'text', 'raw': hole})
