@@ -44,8 +44,6 @@ def add_toc_hook(
                 level = tok['attrs']['level']
                 if min_level <= level <= max_level:
                     headings.append(tok)
-
-        toc_items = []
         for i, tok in enumerate(headings):
             tok['attrs']['id'] = heading_id(tok, i)
             toc_items.append(normalize_toc_item(md, tok))
