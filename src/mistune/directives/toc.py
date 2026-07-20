@@ -44,8 +44,6 @@ class TableOfContents(DirectivePlugin):
             max_level = _normalize_level(d_options, 'max-level', self.max_level)
             if min_level < self.min_level:
                 raise ValueError(f'"min-level" option MUST be >= {self.min_level}')
-            if max_level > self.max_level:
-                raise ValueError(f'"max-level" option MUST be <= {self.max_level}')
             if min_level > max_level:
                 raise ValueError('"min-level" option MUST be less than "max-level" option')
         else:
