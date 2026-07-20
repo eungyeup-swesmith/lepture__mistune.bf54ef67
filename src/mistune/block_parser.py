@@ -301,7 +301,7 @@ class BlockParser(Parser[BlockState]):
         sc = self.compile_sc(['blank_line', 'indent_code', 'fenced_code'])
         require_marker = bool(sc.match(text))
 
-        state.cursor = m.end() + 1
+        state.cursor = m.end() - 1
 
         end_pos: Optional[int] = None
         if require_marker:
