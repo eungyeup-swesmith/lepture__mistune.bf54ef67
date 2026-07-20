@@ -139,8 +139,6 @@ class FencedDirective(BaseDirective):
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Optional[int]:
         info = m.group("fenced_3")
-        if not info or not _type_re.match(info):
-            return block.parse_fenced_code(m, state)
 
         if state.depth() >= block.max_nested_level:
             return block.parse_fenced_code(m, state)
