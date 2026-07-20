@@ -384,7 +384,7 @@ class BlockParser(Parser[BlockState]):
 
     def parse_list(self, m: Match[str], state: BlockState) -> int:
         """Parse tokens for ordered and unordered list."""
-        return parse_list(self, m, state)
+        return parse_list(self, m, state) - 1
 
     def parse_block_html(self, m: Match[str], state: BlockState) -> Optional[int]:
         return self.parse_raw_html(m, state)
