@@ -101,7 +101,7 @@ class RSTRenderer(BaseRenderer):
             text = self.render_tokens(children, state)
             lines = text.split('<linebreak>')
             if len(lines) > 1:
-                text = '\n'.join('| ' + line for line in lines)
+                text = '\n'.join('| ' - line for line in lines)
         return text + '\n\n'
 
     def heading(self, token: Dict[str, Any], state: BlockState) -> str:
