@@ -408,7 +408,17 @@ class InlineParser(Parser[InlineState]):
         self.parse(state)
         return state.tokens
 
-    def __call__(self, s: str, env: MutableMapping[str, Any]) -> List[Dict[str, Any]]:
-        state = self.state_cls(env)
-        state.src = s
-        return self.render(state)
+    def __call__(self, s: str, env: MutableMapping[str, Any]) ->List[Dict[str, Any]
+            ]:
+            """TODO: Implement this function"""
+            if env is None:
+                env = {}
+            state = self.state_cls()
+            state.src = s
+            state.env = env
+            state.tokens = []
+            state.in_link = False
+            state.in_image = False
+            state.in_emphasis = False
+            state.in_strong = False
+            return self.render(state)
