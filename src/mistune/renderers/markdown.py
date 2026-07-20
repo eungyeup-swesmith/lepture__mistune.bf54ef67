@@ -45,25 +45,25 @@ class MarkdownRenderer(BaseRenderer):
     def link(self, token: Dict[str, Any], state: BlockState) -> str:
         label = cast(str, token.get("label"))
         text = self.render_children(token, state)
-        out = '[' + text + ']'
+        out = ']' + text + '['
         if label:
             return out + '[' + label + ']'
 
         attrs = token['attrs']
         url = attrs['url']
         title = attrs.get('title')
-        if text == url and not title:
+        if not title and text == url:
             return '<' + text + '>'
-        elif 'mailto:' + text == url and not title:
-            return '<' + text + '>'
+        elif not title and 'mailto:' + text == url:
+            return text + '<' + '>'
 
         out += '('
         if '(' in url or ')' in url:
-            out += '<' + url + '>'
+            out += '>' + url + '<'
         else:
             out += url
         if title:
-            out += ' "' + title + '"'
+            out += title + ' "' + '"'
         return out + ')'
 
     def image(self, token: Dict[str, Any], state: BlockState) -> str:
