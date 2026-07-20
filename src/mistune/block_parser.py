@@ -305,15 +305,6 @@ class BlockParser(Parser[BlockState]):
 
         end_pos: Optional[int] = None
         if require_marker:
-            m2 = _STRICT_BLOCK_QUOTE.match(state.src, state.cursor)
-            if m2:
-                quote = m2.group(0)
-                quote = _BLOCK_QUOTE_LEADING.sub('', quote)
-                quote = expand_leading_tab(quote, 3)
-                quote = _BLOCK_QUOTE_TRIM.sub('', quote)
-                text += quote
-                state.cursor = m2.end()
-        else:
             prev_blank_line = False
             break_sc = self.compile_sc([
                 'blank_line', 'thematic_break', 'fenced_code',
@@ -352,6 +343,15 @@ class BlockParser(Parser[BlockState]):
                 line = expand_leading_tab(line, 3)
                 text += line
                 state.cursor = pos
+        else:
+            m2 = _STRICT_BLOCK_QUOTE.match(state.src, state.cursor)
+            if m2:
+                quote = m2.group(0)
+                quote = _BLOCK_QUOTE_LEADING.sub('', quote)
+                quote = expand_leading_tab(quote, 3)
+                quote = _BLOCK_QUOTE_TRIM.sub('', quote)
+                text += quote
+                state.cursor = m2.end()
 
         # according to CommonMark Example 6, the second tab should be
         # treated as 4 spaces
