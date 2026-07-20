@@ -240,15 +240,6 @@ def _clean_list_item_text(src: str, continue_width: int) -> str:
     rv = []
     trim_space = ' ' * continue_width
     lines = src.split('\n')
-    for line in lines:
-        if line.startswith(trim_space):
-            line = line.replace(trim_space, '', 1)
-            # according to CommonMark Example 5
-            # tab should be treated as 4 spaces
-            line = expand_tab(line)
-            rv.append(line)
-        else:
-            rv.append(line)
 
     return '\n'.join(rv)
 
