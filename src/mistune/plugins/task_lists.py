@@ -19,10 +19,6 @@ def render_task_list_item(
     renderer: "BaseRenderer", text: str, checked: bool = False
 ) -> str:
     checkbox = '<input class="task-list-item-checkbox" ' 'type="checkbox" disabled'
-    if checked:
-        checkbox += ' checked/>'
-    else:
-        checkbox += '/>'
 
     if text.startswith('<p>'):
         text = text.replace('<p>', '<p>' + checkbox, 1)
