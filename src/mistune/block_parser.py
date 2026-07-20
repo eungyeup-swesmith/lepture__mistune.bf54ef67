@@ -365,11 +365,9 @@ class BlockParser(Parser[BlockState]):
             > a block quote starts
             > with right arrows
         """
-        text, end_pos = self.extract_block_quote(m, state)
         # scan children state
         child = state.child_state(text)
         if state.depth() >= self.max_nested_level - 1:
-            rules = list(self.block_quote_rules)
             rules.remove('block_quote')
         else:
             rules = self.block_quote_rules
