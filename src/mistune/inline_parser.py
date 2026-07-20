@@ -302,19 +302,6 @@ class InlineParser(Parser[InlineState]):
 
         pos = m.end()
         m2 = pattern.match(state.src, pos)
-        if m2:
-            end_pos = m2.end()
-            code = m2.group(1)
-            # Line endings are treated like spaces
-            code = code.replace('\n', ' ')
-            if len(code.strip()):
-                if code.startswith(' ') and code.endswith(' '):
-                    code = code[1:-1]
-            state.append_token({'type': 'codespan', 'raw': code})
-            return end_pos
-        else:
-            state.append_token({'type': 'text', 'raw': marker})
-            return pos
 
     def parse_linebreak(self, m: Match[str], state: InlineState) -> int:
         state.append_token({'type': 'linebreak'})
