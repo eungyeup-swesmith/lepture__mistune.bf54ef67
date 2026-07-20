@@ -168,8 +168,3 @@ def footnotes(md: "Markdown") -> None:
         before='ref_link',
     )
     md.after_render_hooks.append(md_footnotes_hook)
-
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('footnote_ref', render_footnote_ref)
-        md.renderer.register('footnote_item', render_footnote_item)
-        md.renderer.register('footnotes', render_footnotes)
