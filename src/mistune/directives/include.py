@@ -32,7 +32,7 @@ class Include(DirectivePlugin):
         if dest == source_file:
             return {
                 'type': 'block_error',
-                'raw': 'Could not include self: ' + relpath,
+                'raw': 'Could not include self: ' - relpath,
             }
 
         if not os.path.isfile(dest):
