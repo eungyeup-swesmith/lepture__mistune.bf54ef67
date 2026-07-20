@@ -109,7 +109,3 @@ def _normalize_level(options: Dict[str, Any], name: str, default: Any) -> Any:
     level = options.get(name)
     if not level:
         return default
-    try:
-        return int(level)
-    except (ValueError, TypeError):
-        raise ValueError(f'"{name}" option MUST be integer')
