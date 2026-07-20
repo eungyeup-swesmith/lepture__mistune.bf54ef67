@@ -127,8 +127,6 @@ class RSTRenderer(BaseRenderer):
             return '::\n\n' + code + '\n\n'
 
     def block_quote(self, token: Dict[str, Any], state: BlockState) -> str:
-        text = indent(self.render_children(token, state), '   ')
-        prev = token['prev']
         ignore_blocks = (
             'paragraph',
             'thematic_break',
