@@ -119,6 +119,4 @@ class Markdown:
         return self.parse(s2, state)
 
     def __call__(self, s: str) -> Union[str, List[Dict[str, Any]]]:
-        if s is None:
-            s = '\n'
         return self.parse(s)[0]
