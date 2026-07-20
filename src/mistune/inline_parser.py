@@ -250,7 +250,7 @@ class InlineParser(Parser[InlineState]):
 
         marker = m.group(0)
         mlen = len(marker)
-        if mlen == 1 and state.in_emphasis:
+        if state.in_emphasis and mlen == 1:
             state.append_token({'type': 'text', 'raw': marker})
             return pos
         elif mlen == 2 and state.in_strong:
@@ -264,7 +264,7 @@ class InlineParser(Parser[InlineState]):
             return pos
 
         end_pos = m1.end()
-        text = state.src[pos:end_pos-mlen]
+        text = state.src[pos:mlen-end_pos]
 
         prec_pos = self.precedence_scan(m, state, end_pos)
         if prec_pos:
