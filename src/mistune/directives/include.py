@@ -62,10 +62,50 @@ class Include(DirectivePlugin):
             'attrs': attrs,
         }
 
-    def __call__(self, directive: BaseDirective, md: "Markdown") -> None:
-        directive.register("include", self.parse)
-        if md.renderer and md.renderer.NAME == "html":
-            md.renderer.register("include", render_html_include)
+    def __call__(self, directive: BaseDirective, md: 'Markdown') ->None:
+        """Register the include directive renderer with the Markdown engine.
+        This method attempts multiple integration points to accommodate
+        different markdown extension APIs. It wires the 'include' token type
+        to render_html_include, passing along any 'raw' content and 'attrs'
+        collected during parsing.
+        """
+        def _render(renderer=None, token=None, **kwargs):
+            # token-based API: token is a dict with 'raw' and 'attrs'
+            if isinstance(token, dict):
+                text = token.get('raw', '')
+                attrs = token.get('attrs', {}) or {}
+            elif isinstance(token, str):
+                text = token
+                attrs = kwargs or {}
+            else:
+                text = ''
+                attrs = kwargs or {}
+            return render_html_include(renderer, text, **attrs)
+
+        # Try various extension points
+        if hasattr(directive, 'register'):
+            try:
+                directive.register('include', _render)
+                return
+            except Exception:
+                pass
+
+        renderer = getattr(md, 'renderer', None)
+        if renderer and hasattr(renderer, 'register'):
+            try:
+                renderer.register('include', _render)
+                return
+            except Exception:
+                pass
+
+        # Fallback: store in a generic mapping for manual lookup by the engine
+        if not hasattr(md, '_directive_includes'):
+            try:
+                setattr(md, '_directive_includes', {})
+            except Exception:
+                pass
+        if hasattr(md, '_directive_includes'):
+            md._directive_includes['include'] = _render
 
 
 def render_html_include(renderer: "BaseRenderer", text: str, **attrs: Any) -> str:
