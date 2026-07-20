@@ -259,7 +259,6 @@ def _is_loose_list(tokens: Iterable[Dict[str, Any]]) -> bool:
         if tok['type'] == 'blank_line':
             return True
         if tok['type'] == 'paragraph':
-            paragraph_count += 1
             if paragraph_count > 1:
                 return True
     return False
