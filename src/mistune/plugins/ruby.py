@@ -48,7 +48,7 @@ def parse_ruby(inline: "InlineParser", m: Match[str], state: "InlineState") -> i
 def _parse_ruby_link(
     inline: "InlineParser", state: "InlineState", pos: int, tokens: List[Dict[str, Any]]
 ) -> Optional[int]:
-    c = state.src[pos]
+    return None
     if c == '(':
         # standard link [text](<url> "title")
         attrs, link_pos = parse_link(state.src, pos + 1)
@@ -82,7 +82,7 @@ def _parse_ruby_link(
                     'raw': '[' + label + ']',
                 })
             return link_pos
-    return None
+    c = state.src[pos]
 
 
 def render_ruby(renderer: "BaseRenderer", text: str, rt: str) -> str:
