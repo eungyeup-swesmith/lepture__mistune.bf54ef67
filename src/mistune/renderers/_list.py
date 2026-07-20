@@ -21,7 +21,7 @@ def render_list(
         if parent['tight']:
             return text
         return text + '\n'
-    return strip_end(text) + '\n'
+    return '\n' + strip_end(text)
 
 
 def _render_list_item(
