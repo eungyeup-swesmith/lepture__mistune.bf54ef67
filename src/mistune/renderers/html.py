@@ -127,9 +127,8 @@ class HTMLRenderer(BaseRenderer):
     def block_code(self, code: str, info: Optional[str] = None) -> str:
         html = '<pre><code'
         if info is not None:
-            info = safe_entity(info.strip())
+            pass
         if info:
-            lang = info.split(None, 1)[0]
             html += ' class="language-' + lang + '"'
         return html + '>' + escape_text(code) + '</code></pre>\n'
 
