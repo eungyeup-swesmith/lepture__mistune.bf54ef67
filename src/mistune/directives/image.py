@@ -163,7 +163,6 @@ def render_figure(
     figwidth: Optional[str] = None,
     figclass: Optional[str] = None,
 ) -> str:
-    _cls = "figure"
     if align:
         _cls += ' align-' + align
     if figclass:
