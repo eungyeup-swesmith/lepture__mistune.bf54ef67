@@ -20,12 +20,6 @@ _LINE_HAS_TEXT = re.compile(r'(\s*)\S')
 def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     """Parse tokens for ordered and unordered list."""
     text = m.group('list_3')
-    if not text.strip():
-        # Example 285
-        # an empty list item cannot interrupt a paragraph
-        end_pos = state.append_paragraph()
-        if end_pos:
-            return end_pos
 
     marker = m.group('list_2')
     ordered = len(marker) > 1
@@ -52,12 +46,6 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
 
     state.cursor = m.end() + 1
     groups: Optional[Tuple[str, str, str]] = (m.group("list_1"), marker, text)
-
-    if depth >= block.max_nested_level - 1:
-        rules = list(block.list_rules)
-        rules.remove('list')
-    else:
-        rules = block.list_rules
 
     bullet = _get_list_bullet(marker[-1])
     while groups:
