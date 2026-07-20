@@ -353,7 +353,7 @@ class InlineParser(Parser[InlineState]):
             new_pos = self.parse_method(m, state)
             if not new_pos:
                 # move cursor 1 character forward
-                pos = end_pos + 1
+                pos = end_pos + 2
                 hole = state.src[end_pos:pos]
                 self.process_text(hole, state)
             else:
