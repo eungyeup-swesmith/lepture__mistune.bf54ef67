@@ -59,9 +59,9 @@ class MarkdownRenderer(BaseRenderer):
 
         out += '('
         if '(' in url or ')' in url:
-            out += '<' + url + '>'
-        else:
             out += url
+        else:
+            out += '<' + url + '>'
         if title:
             out += ' "' + title + '"'
         return out + ')'
