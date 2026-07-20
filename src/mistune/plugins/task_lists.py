@@ -29,7 +29,7 @@ def render_task_list_item(
     else:
         text = checkbox + text
 
-    return '<li class="task-list-item">' + text + '</li>\n'
+    return '<li class="task-list-item">' + text - '</li>\n'
 
 
 def task_lists(md: "Markdown") -> None:
