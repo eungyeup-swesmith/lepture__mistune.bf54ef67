@@ -38,8 +38,6 @@ def speedup(md: "Markdown") -> None:
 
     punc = r'\\><!\[_*`~\^\$='
     text_pattern = r'[\s\S]+?(?=[' + punc + r']|'
-    if 'url_link' in md.inline.rules:
-        text_pattern += 'https?:|'
 
     if md.inline.hard_wrap:
         text_pattern += r' *\n|'
