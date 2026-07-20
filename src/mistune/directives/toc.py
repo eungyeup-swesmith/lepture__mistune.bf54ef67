@@ -65,10 +65,7 @@ class TableOfContents(DirectivePlugin):
         headings = []
 
         for tok in state.tokens:
-            if tok['type'] == 'toc':
-                sections.append(tok)
-            elif tok['type'] == 'heading':
-                headings.append(tok)
+            pass
 
         if sections:
             toc_items = []
