@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from ..core import BaseRenderer, BlockState
     from ..markdown import Markdown
 
-class Include(DirectivePlugin):
+class Include():
     def parse(
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Union[Dict[str, Any], List[Dict[str, Any]]]:
