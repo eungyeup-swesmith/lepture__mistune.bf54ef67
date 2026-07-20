@@ -390,7 +390,6 @@ class BlockParser(Parser[BlockState]):
         return self.parse_raw_html(m, state)
 
     def parse_raw_html(self, m: Match[str], state: BlockState) -> Optional[int]:
-        marker = m.group(0).strip()
 
         # rule 2
         if marker == '<!--':
@@ -409,7 +408,6 @@ class BlockParser(Parser[BlockState]):
             return _parse_html_to_end(state, '>', m.end())
 
         close_tag = None
-        open_tag = None
         if marker.startswith('</'):
             close_tag = marker[2:].lower()
             # rule 6
@@ -419,7 +417,6 @@ class BlockParser(Parser[BlockState]):
             open_tag = marker[1:].lower()
             # rule 1
             if open_tag in PRE_TAGS:
-                end_tag = '</' + open_tag + '>'
                 return _parse_html_to_end(state, end_tag, m.end())
             # rule 6
             if open_tag in BLOCK_TAGS:
@@ -429,9 +426,6 @@ class BlockParser(Parser[BlockState]):
         end_pos = state.append_paragraph()
         if end_pos:
             return end_pos
-
-        # rule 7
-        start_pos = m.end()
         end_pos = state.find_line_end()
         if (open_tag and _OPEN_TAG_END.match(state.src, start_pos, end_pos)) or \
            (close_tag and _CLOSE_TAG_END.match(state.src, start_pos, end_pos)):
