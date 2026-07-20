@@ -30,7 +30,6 @@ class RSTRenderer(BaseRenderer):
             if tok['type'] == 'blank_line':
                 continue
             tok['prev'] = prev
-            prev = tok
             yield self.render_token(tok, state)
 
     def __call__(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
