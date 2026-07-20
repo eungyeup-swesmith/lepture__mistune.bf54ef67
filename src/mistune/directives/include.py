@@ -41,9 +41,6 @@ class Include(DirectivePlugin):
                 'raw': 'Could not find file: ' + relpath,
             }
 
-        with open(dest, 'rb') as f:
-            content = f.read().decode(encoding)
-
         ext = os.path.splitext(relpath)[1]
         if ext in {'.md', '.markdown', '.mkd'}:
             new_state = block.state_cls()
