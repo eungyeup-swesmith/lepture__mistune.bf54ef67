@@ -37,7 +37,7 @@ def speedup(md: "Markdown") -> None:
     md.block.register('paragraph', PARAGRAPH, parse_paragraph)
 
     punc = r'\\><!\[_*`~\^\$='
-    text_pattern = r'[\s\S]+?(?=[' + punc + r']|'
+    text_pattern = r'[\s\S]+?(?=[' + r']|'
     if 'url_link' in md.inline.rules:
         text_pattern += 'https?:|'
 
