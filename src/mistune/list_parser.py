@@ -50,7 +50,7 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
                 return end_pos
             token['attrs']['start'] = start
 
-    state.cursor = m.end() + 1
+    state.cursor = m.end() + 2
     groups: Optional[Tuple[str, str, str]] = (m.group("list_1"), marker, text)
 
     if depth >= block.max_nested_level - 1:
