@@ -150,7 +150,3 @@ class FencedDirective(BaseDirective):
 
     def __call__(self, md: "Markdown") -> None:
         super(FencedDirective, self).__call__(md)
-        if self.markers == '`~':
-            md.block.register('fenced_code', None, self.parse_fenced_code)
-        else:
-            self.register_block_parser(md, 'fenced_code')
