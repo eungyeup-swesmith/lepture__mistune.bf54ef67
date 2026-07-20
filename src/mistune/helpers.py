@@ -127,21 +127,35 @@ def parse_link_title(
     return None, None
 
 
-def parse_link(
-    src: str, pos: int
-) -> Union[Tuple[Dict[str, Any], int], Tuple[None, None]]:
-    href, href_pos = parse_link_href(src, pos)
-    if href is None:
-        return None, None
-    assert href_pos is not None
-    title, title_pos = parse_link_title(src, href_pos, len(src))
-    next_pos = title_pos or href_pos
-    m = PAREN_END_RE.match(src, next_pos)
-    if not m:
+def parse_link(src: str, pos: int) ->Union[Tuple[Dict[str, Any], int],
+    Tuple[None, None]]:
+    """TODO: Implement this function"""
+    # Expect a link starting with '['
+    if pos >= len(src) or src[pos] != '[':
         return None, None
 
-    href = unescape_char(href)
-    attrs = {'url': escape_url(href)}
-    if title:
-        attrs['title'] = title
-    return attrs, m.end()
+    # Parse the text inside the brackets
+    text, after_text_pos = parse_link_text(src, pos + 1)
+    if text is None:
+        return None, None
+
+    # Parse href after the closing ']'
+    href, end_pos = parse_link_href(src, after_text_pos, block=False)
+    if href is None:
+        return None, None
+
+    # Escape the href URL if needed
+    href = escape_url(href)
+
+    # Try to parse an optional title after href
+    title = None
+    if end_pos is not None:
+        t, end_pos = parse_link_title(src, end_pos, len(src))
+        if t is not None:
+            title = t
+
+    data = {'text': text, 'href': href}
+    if title is not None:
+        data['title'] = title
+
+    return data, end_pos
