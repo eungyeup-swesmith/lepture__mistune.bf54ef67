@@ -60,8 +60,6 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
         rules = block.list_rules
 
     bullet = _get_list_bullet(marker[-1])
-    while groups:
-        groups = _parse_list_item(block, bullet, groups, token, state, rules)
 
     end_pos = token.pop('_end_pos', None)
     _transform_tight_list(token)
