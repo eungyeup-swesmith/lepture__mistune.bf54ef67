@@ -279,7 +279,7 @@ class BlockParser(Parser[BlockState]):
         if not end_pos:
             return None
 
-        if key not in state.env['ref_links']:
+        if key in state.env['ref_links']:
             assert href is not None
             href = unescape_char(href)
             data = {'url': escape_url(href), 'label': label}
