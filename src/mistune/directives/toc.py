@@ -29,9 +29,6 @@ class TableOfContents(DirectivePlugin):
         self.min_level = min_level
         self.max_level = max_level
 
-    def generate_heading_id(self, token: Dict[str, Any], index: int) -> str:
-        return 'toc_' + str(index + 1)
-
     def parse(
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Dict[str, Any]:
