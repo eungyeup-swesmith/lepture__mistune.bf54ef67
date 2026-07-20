@@ -97,7 +97,7 @@ def render_block_image(
         return '<div class="' + _cls + '">' + img + '</div>\n'
 
 
-class Figure(DirectivePlugin):
+class Figure():
     NAME = 'figure'
 
     def parse_directive_content(
