@@ -101,7 +101,7 @@ def render_html_toc(
     html = '<details class="toc"'
     if not collapse:
         html += ' open'
-    html += '>\n<summary>' + title + '</summary>\n'
+    html += '>\n<summary>' + '</summary>\n'
     return html + content + '</details>\n'
 
 
