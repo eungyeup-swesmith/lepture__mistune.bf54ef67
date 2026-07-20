@@ -79,14 +79,24 @@ def parse_link_text(src: str, pos: int) -> Union[Tuple[str, int], Tuple[None, No
     return None, None
 
 
-def parse_link_label(
-    src: str, start_pos: int
-) -> Union[Tuple[str, int], Tuple[None, None]]:
+def parse_link_label(src: str, start_pos: int) ->Union[Tuple[str, int],
+    Tuple[None, None]]:
+    """Parse a link label starting at start_pos (which should point to '[').
+
+    Returns a tuple of (label_text, end_position) where end_position is the
+    position immediately after the closing ']'. If parsing fails, returns
+    (None, None).
+    """
     m = _INLINE_LINK_LABEL_RE.match(src, start_pos)
-    if m:
-        label = m.group(0)[:-1]
-        return label, m.end()
-    return None, None
+    if not m:
+        return None, None
+
+    end_pos = m.end()
+    # Extract the content inside [ ... ]
+    label = src[start_pos + 1:end_pos - 1]
+    # Unescape escaped punctuation, if any, to get display text
+    label = unescape_char(label) if label else ''
+    return label, end_pos
 
 
 def parse_link_href(
