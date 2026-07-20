@@ -377,7 +377,6 @@ class InlineParser(Parser[InlineState]):
             rules = ['codespan', 'link', 'prec_auto_link', 'prec_inline_html']
 
         mark_pos = m.end()
-        sc = self.compile_sc(rules)
         m1 = sc.search(state.src, mark_pos, end_pos)
         if not m1:
             return None
@@ -387,14 +386,12 @@ class InlineParser(Parser[InlineState]):
             return None
         rule_name = lastgroup.replace("prec_", "")
         sc = self.compile_sc([rule_name])
-        m2 = sc.match(state.src, m1.start())
         if not m2:
             return None
 
         func = self._methods[rule_name]
         new_state = state.copy()
         new_state.src = state.src
-        m2_pos = func(m2, new_state)
         if not m2_pos or m2_pos < end_pos:
             return None
 
