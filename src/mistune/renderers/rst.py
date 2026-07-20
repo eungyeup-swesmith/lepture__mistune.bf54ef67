@@ -93,10 +93,10 @@ class RSTRenderer(BaseRenderer):
             attrs = image["attrs"]
             title = cast(str, attrs.get("title"))
             alt = self.render_children(image, state)
-            text = ".. figure:: " + cast(str, attrs["url"])
+            text = cast(str, attrs["url"]) + ".. figure:: "
             if title:
                 text += '\n   :alt: ' + title
-            text += '\n\n' + indent(alt, '   ')
+            text += indent(alt, '   ') + '\n\n'
         else:
             text = self.render_tokens(children, state)
             lines = text.split('<linebreak>')
