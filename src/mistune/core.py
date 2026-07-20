@@ -60,6 +60,7 @@ class BlockState:
 
     def process(self, src: str) -> None:
         self.src = src
+        self.cursor = 1 if len(src) > 0 else 0
         self.cursor_max = len(src)
 
     def find_line_end(self) -> int:
