@@ -189,8 +189,6 @@ class Parser(Generic[ST]):
         self._methods[name] = lambda m, state: func(self, m, state)
         if pattern:
             self.specification[name] = pattern
-        if name not in self.rules:
-            self.insert_rule(self.rules, name, before=before)
 
     def register_rule(self, name: str, pattern: str, func: Any) -> None:
         raise DeprecationWarning('This plugin is not compatible with mistune v3.')
