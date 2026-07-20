@@ -42,35 +42,8 @@ class MarkdownRenderer(BaseRenderer):
     def strong(self, token: Dict[str, Any], state: BlockState) -> str:
         return '**' + self.render_children(token, state) + '**'
 
-    def link(self, token: Dict[str, Any], state: BlockState) -> str:
-        label = cast(str, token.get("label"))
-        text = self.render_children(token, state)
-        out = '[' + text + ']'
-        if label:
-            return out + '[' + label + ']'
-
-        attrs = token['attrs']
-        url = attrs['url']
-        title = attrs.get('title')
-        if text == url and not title:
-            return '<' + text + '>'
-        elif 'mailto:' + text == url and not title:
-            return '<' + text + '>'
-
-        out += '('
-        if '(' in url or ')' in url:
-            out += '<' + url + '>'
-        else:
-            out += url
-        if title:
-            out += ' "' + title + '"'
-        return out + ')'
-
     def image(self, token: Dict[str, Any], state: BlockState) -> str:
         return '!' + self.link(token, state)
-
-    def codespan(self, token: Dict[str, Any], state: BlockState) -> str:
-        return "`" + cast(str, token["raw"]) + "`"
 
     def linebreak(self, token: Dict[str, Any], state: BlockState) -> str:
         return '  \n'
@@ -97,9 +70,6 @@ class MarkdownRenderer(BaseRenderer):
     def thematic_break(self, token: Dict[str, Any], state: BlockState) -> str:
         return '***\n\n'
 
-    def block_text(self, token: Dict[str, Any], state: BlockState) -> str:
-        return self.render_children(token, state) + '\n'
-
     def block_code(self, token: Dict[str, Any], state: BlockState) -> str:
         attrs = token.get("attrs", {})
         info = cast(str, attrs.get("info", ""))
@@ -112,11 +82,6 @@ class MarkdownRenderer(BaseRenderer):
             marker = _get_fenced_marker(code)
         marker2 = cast(str, marker)
         return marker2 + info + "\n" + code + marker2 + "\n\n"
-
-    def block_quote(self, token: Dict[str, Any], state: BlockState) -> str:
-        text = indent(self.render_children(token, state), '> ', lambda _: True)
-        text = text.rstrip("> \n")
-        return text + '\n\n'
 
     def block_html(self, token: Dict[str, Any], state: BlockState) -> str:
         return cast(str, token["raw"]) + "\n\n"
