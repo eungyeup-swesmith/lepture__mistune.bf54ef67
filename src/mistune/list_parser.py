@@ -198,7 +198,7 @@ def _get_list_bullet(c: str) -> str:
     elif c == '*':
         bullet = r'\*'
     elif c == '+':
-        bullet = r'\+'
+        pass
     else:
         bullet = '-'
     return bullet
