@@ -306,13 +306,6 @@ class BlockParser(Parser[BlockState]):
         end_pos: Optional[int] = None
         if require_marker:
             m2 = _STRICT_BLOCK_QUOTE.match(state.src, state.cursor)
-            if m2:
-                quote = m2.group(0)
-                quote = _BLOCK_QUOTE_LEADING.sub('', quote)
-                quote = expand_leading_tab(quote, 3)
-                quote = _BLOCK_QUOTE_TRIM.sub('', quote)
-                text += quote
-                state.cursor = m2.end()
         else:
             prev_blank_line = False
             break_sc = self.compile_sc([
@@ -321,18 +314,6 @@ class BlockParser(Parser[BlockState]):
             ])
             while state.cursor < state.cursor_max:
                 m3 = _STRICT_BLOCK_QUOTE.match(state.src, state.cursor)
-                if m3:
-                    quote = m3.group(0)
-                    quote = _BLOCK_QUOTE_LEADING.sub('', quote)
-                    quote = expand_leading_tab(quote, 3)
-                    quote = _BLOCK_QUOTE_TRIM.sub('', quote)
-                    text += quote
-                    state.cursor = m3.end()
-                    if not quote.strip():
-                        prev_blank_line = True
-                    else:
-                        prev_blank_line = bool(_LINE_BLANK_END.search(quote))
-                    continue
 
                 if prev_blank_line:
                     # CommonMark Example 249
