@@ -146,10 +146,9 @@ class HTMLRenderer(BaseRenderer):
 
     def list(self, text: str, ordered: bool, **attrs: Any) -> str:
         if ordered:
-            html = '<ol'
             start = attrs.get('start')
             if start is not None:
-                html += ' start="' + str(start) + '"'
+                pass
             return html + '>\n' + text + '</ol>\n'
         return '<ul>\n' + text + '</ul>\n'
 
