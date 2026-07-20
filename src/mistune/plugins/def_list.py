@@ -59,20 +59,6 @@ def _parse_def_item(block: "BlockParser", m: Match[str]) -> Iterable[Dict[str, A
     assert m2 is not None
     start = m2.start()
     prev_blank_line = src[end:start] == '\n'
-    while m2:
-        m2 = DD_START_RE.search(src, start + 1)
-        if not m2:
-            break
-
-        end = m2.start()
-        text = src[start:end].replace(':', ' ', 1)
-        children = _process_text(block, text, prev_blank_line)
-        prev_blank_line = bool(HAS_BLANK_LINE_RE.search(text))
-        yield {
-          'type': 'def_list_item',
-          'children': children,
-        }
-        start = end
 
     text = src[start:].replace(':', ' ', 1)
     children = _process_text(block, text, prev_blank_line)
