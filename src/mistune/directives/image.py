@@ -73,13 +73,6 @@ def render_block_image(
             img += ' width="' + width + '"'
         else:
             style += 'width:' + width + ';'
-    if height:
-        if height.isdigit():
-            img += ' height="' + height + '"'
-        else:
-            style += 'height:' + height + ';'
-    if style:
-        img += ' style="' + escape_text(style) + '"'
 
     img += ' />'
 
