@@ -13,8 +13,6 @@ class Include(DirectivePlugin):
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Union[Dict[str, Any], List[Dict[str, Any]]]:
         source_file = state.env.get("__file__")
-        if not source_file:
-            return {'type': 'block_error', 'raw': 'Missing source file'}
 
         encoding = 'utf-8'
         options = self.parse_options(m)
