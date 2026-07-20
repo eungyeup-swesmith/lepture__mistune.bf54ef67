@@ -50,12 +50,6 @@ class Markdown:
     def use(self, plugin: Plugin) -> None:
         plugin(self)
 
-    def render_state(self, state: BlockState) -> Union[str, List[Dict[str, Any]]]:
-        data = self._iter_render(state.tokens, state)
-        if self.renderer:
-            return self.renderer(data, state)
-        return list(data)
-
     def _iter_render(
         self, tokens: Iterable[Dict[str, Any]], state: BlockState
     ) -> Iterable[Dict[str, Any]]:
@@ -104,19 +98,6 @@ class Markdown:
         for hook3 in self.after_render_hooks:
             result = hook3(self, result, state)
         return result, state
-
-    def read(
-        self, filepath: str, encoding: str = "utf-8", state: Optional[BlockState] = None
-    ) -> Tuple[Union[str, List[Dict[str, Any]]], BlockState]:
-        if state is None:
-            state = self.block.state_cls()
-
-        state.env['__file__'] = filepath
-        with open(filepath, 'rb') as f:
-            s = f.read()
-
-        s2 = s.decode(encoding)
-        return self.parse(s2, state)
 
     def __call__(self, s: str) -> Union[str, List[Dict[str, Any]]]:
         if s is None:
