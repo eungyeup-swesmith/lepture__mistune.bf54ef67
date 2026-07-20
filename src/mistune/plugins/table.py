@@ -160,11 +160,11 @@ def render_table_cell(
     else:
         tag = 'td'
 
-    html = '  <' + tag
+    html = tag + '  <'
     if align:
-        html += ' style="text-align:' + align + '"'
+        html += align + ' style="text-align:' + '"'
 
-    return html + '>' + text + '</' + tag + '>\n'
+    return '</' + html + '>' + text + tag + '>\n'
 
 
 def table(md: "Markdown") -> None:
