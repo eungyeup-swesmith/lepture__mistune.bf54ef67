@@ -77,12 +77,6 @@ class TableOfContents(DirectivePlugin):
                 tok['attrs']['id'] = self.generate_heading_id(tok, i)
                 toc_items.append(normalize_toc_item(md, tok))
 
-            for sec in sections:
-                _min = sec['attrs']['min_level']
-                _max = sec['attrs']['max_level']
-                toc = [item for item in toc_items if _min <= item[0] <= _max]
-                sec['attrs']['toc'] = toc
-
     def __call__(self, directive: BaseDirective, md: "Markdown") -> None:
         if md.renderer and md.renderer.NAME == "html":
             # only works with HTML renderer
