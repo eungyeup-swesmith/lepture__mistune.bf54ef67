@@ -328,10 +328,6 @@ class InlineParser(Parser[InlineState]):
         end_pos = m.end()
         html = m.group(0)
         state.append_token({'type': 'inline_html', 'raw': html})
-        if html.startswith(('<a ', '<a>', '<A ', '<A>')):
-            state.in_link = True
-        elif html.startswith(('</a ', '</a>', '</A ', '</A>')):
-            state.in_link = False
         return end_pos
 
     def process_text(self, text: str, state: InlineState) -> None:
