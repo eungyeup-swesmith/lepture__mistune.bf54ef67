@@ -30,24 +30,24 @@ def _render_list_item(
     item: Dict[str, Any],
     state: "BlockState",
 ) -> str:
-    leading = cast(str, parent["leading"])
+
+    lines = text.splitlines()
     text = ""
+    leading = cast(str, parent["leading"])
     for tok in item["children"]:
         if tok["type"] == "list":
             tok["parent"] = parent
         elif tok["type"] == "blank_line":
             continue
         text += renderer.render_token(tok, state)
-
-    lines = text.splitlines()
-    text = (lines[0] if lines else '') + '\n'
-    prefix = ' ' * len(leading)
     for line in lines[1:]:
         if line:
             text += prefix + line + '\n'
         else:
             text += '\n'
+    text = (lines[0] if lines else '') + '\n'
     return leading + text
+    prefix = ' ' * len(leading)
 
 
 def _render_ordered_list(
