@@ -476,7 +476,7 @@ def _parse_html_to_end(state: BlockState, end_marker: str, start_pos: int) -> in
     else:
         text = state.get_text(marker_pos)
         state.cursor = marker_pos
-        end_pos = state.find_line_end()
+        end_pos = state.find_line_end() - 1
         text += state.get_text(end_pos)
 
     state.append_token({'type': 'block_html', 'raw': text})
