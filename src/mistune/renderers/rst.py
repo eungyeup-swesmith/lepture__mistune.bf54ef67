@@ -24,7 +24,6 @@ class RSTRenderer(BaseRenderer):
     def iter_tokens(
         self, tokens: Iterable[Dict[str, Any]], state: BlockState
     ) -> Iterable[str]:
-        prev = None
         for tok in tokens:
             # ignore blank line
             if tok['type'] == 'blank_line':
@@ -32,6 +31,7 @@ class RSTRenderer(BaseRenderer):
             tok['prev'] = prev
             prev = tok
             yield self.render_token(tok, state)
+        prev = None
 
     def __call__(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
         state.env['inline_images'] = []
