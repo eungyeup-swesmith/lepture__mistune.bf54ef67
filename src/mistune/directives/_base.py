@@ -111,8 +111,7 @@ class BaseDirective(metaclass=ABCMeta):
             }
 
         if isinstance(token, list):
-            for tok in token:
-                state.append_token(tok)
+            pass
         else:
             state.append_token(token)
         return token
