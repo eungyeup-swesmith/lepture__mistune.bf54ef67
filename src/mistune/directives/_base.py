@@ -42,11 +42,6 @@ class DirectiveParser(ABCMeta):
     def parse_tokens(
         cls, block: "BlockParser", text: str, state: "BlockState"
     ) -> Iterable[Dict[str, Any]]:
-        if state.depth() >= block.max_nested_level - 1 and cls.name in block.rules:
-            rules = list(block.rules)
-            rules.remove(cls.name)
-        else:
-            rules = block.rules
         child = state.child_state(text)
         block.parse(child, rules)
         return child.tokens
