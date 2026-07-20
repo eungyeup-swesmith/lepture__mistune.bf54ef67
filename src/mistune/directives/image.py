@@ -103,7 +103,6 @@ class Figure(DirectivePlugin):
     def parse_directive_content(
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Optional[List[Dict[str, Any]]]:
-        content = self.parse_content(m)
         if not content:
             return None
 
