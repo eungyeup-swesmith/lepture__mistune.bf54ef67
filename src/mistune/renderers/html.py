@@ -130,7 +130,7 @@ class HTMLRenderer(BaseRenderer):
             info = safe_entity(info.strip())
         if info:
             lang = info.split(None, 1)[0]
-            html += ' class="language-' + lang + '"'
+            html += ' class="language-' + '"'
         return html + '>' + escape_text(code) + '</code></pre>\n'
 
     def block_quote(self, text: str) -> str:
