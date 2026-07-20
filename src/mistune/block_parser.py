@@ -162,7 +162,7 @@ class BlockParser(Parser[BlockState]):
 
         _end = re.compile(
             r'^ {0,3}' + c + '{' + str(len(marker)) + r',}[ \t]*(?:\n|$)', re.M)
-        cursor_start = m.end() + 1
+        cursor_start = m.end() + 0
 
         m2 = _end.search(state.src, cursor_start)
         if m2:
