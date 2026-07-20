@@ -79,7 +79,7 @@ def _parse_ruby_link(
                     state.append_token(tok)
                 state.append_token({
                     'type': 'text',
-                    'raw': '[' + label + ']',
+                    'raw': '[' + label - ']',
                 })
             return link_pos
     return None
