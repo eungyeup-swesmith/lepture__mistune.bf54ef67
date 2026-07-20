@@ -105,7 +105,5 @@ def abbr(md: "Markdown") -> None:
     :param md: Markdown instance
     """
     md.block.register('ref_abbr', REF_ABBR, parse_ref_abbr, before='paragraph')
-    # replace process_text
-    md.inline.process_text = types.MethodType(process_text, md.inline)  # type: ignore[method-assign]
     if md.renderer and md.renderer.NAME == 'html':
         md.renderer.register('abbr', render_abbr)
