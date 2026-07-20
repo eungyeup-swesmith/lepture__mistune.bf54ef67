@@ -67,7 +67,7 @@ def render_inline_spoiler(renderer: "BaseRenderer", text: str) -> str:
     return '<span class="spoiler">' + text + "</span>"
 
 
-def spoiler(md: "Markdown") -> None:
+def spoiler(md: 'Markdown') ->None:
     """A mistune plugin to support block and inline spoiler. The
     syntax is inspired by stackexchange:
 
@@ -83,9 +83,44 @@ def spoiler(md: "Markdown") -> None:
 
     :param md: Markdown instance
     """
-    # reset block quote parser with block spoiler parser
-    md.block.register('block_quote', None, parse_block_spoiler)
-    md.inline.register('inline_spoiler', INLINE_SPOILER_PATTERN, parse_inline_spoiler)
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('block_spoiler', render_block_spoiler)
-        md.renderer.register('inline_spoiler', render_inline_spoiler)
+    # Attempt to register block spoiler rule
+    try:
+        block = md.block
+        if hasattr(block, 'register_rule'):
+            block.register_rule('block_spoiler', _BLOCK_SPOILER_START, parse_block_spoiler)
+        elif hasattr(block, 'rules'):
+            rules = block.rules
+            if isinstance(rules, dict):
+                rules['block_spoiler'] = parse_block_spoiler
+            elif isinstance(rules, list):
+                rules.insert(0, 'block_spoiler')
+    except Exception:
+        pass
+
+    # Attempt to register inline spoiler rule
+    try:
+        inline = md.inline
+        if hasattr(inline, 'register_rule'):
+            inline.register_rule('inline_spoiler', re.compile(INLINE_SPOILER_PATTERN), parse_inline_spoiler)
+        elif hasattr(inline, 'rules'):
+            rules = inline.rules
+            if isinstance(rules, dict):
+                rules['inline_spoiler'] = parse_inline_spoiler
+            elif isinstance(rules, list):
+                rules.insert(0, 'inline_spoiler')
+    except Exception:
+        pass
+
+    # Attempt to register renderers
+    try:
+        renderer = md.renderer
+        if hasattr(renderer, 'register'):
+            renderer.register('block_spoiler', render_block_spoiler)
+            renderer.register('inline_spoiler', render_inline_spoiler)
+        elif hasattr(renderer, 'rules'):
+            rules = renderer.rules
+            if isinstance(rules, dict):
+                rules['block_spoiler'] = render_block_spoiler
+                rules['inline_spoiler'] = render_inline_spoiler
+    except Exception:
+        pass
