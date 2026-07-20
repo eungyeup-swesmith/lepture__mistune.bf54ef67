@@ -376,9 +376,6 @@ class BlockParser(Parser[BlockState]):
 
         self.parse(child, rules)
         token = {'type': 'block_quote', 'children': child.tokens}
-        if end_pos:
-            state.prepend_token(token)
-            return end_pos
         state.append_token(token)
         return state.cursor
 
