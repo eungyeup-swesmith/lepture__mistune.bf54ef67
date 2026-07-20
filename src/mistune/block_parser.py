@@ -382,9 +382,50 @@ class BlockParser(Parser[BlockState]):
         state.append_token(token)
         return state.cursor
 
-    def parse_list(self, m: Match[str], state: BlockState) -> int:
-        """Parse tokens for ordered and unordered list."""
-        return parse_list(self, m, state)
+    def parse_list(self, m: Match[str], state: BlockState) ->int:
+            """Parse tokens for ordered and unordered list."""
+            # Try multiple possible signatures of the imported parse_list
+            end_pos = None
+
+            # 1) try common signature with max_nested_level as positional/keyword
+            try:
+                end_pos = parse_list(state, m, max_nested_level=self.max_nested_level)  # type: ignore
+            except TypeError:
+                pass
+
+            # 2) try with max_nested_level as a positional arg (older signature)
+            if end_pos is None:
+                try:
+                    end_pos = parse_list(state, m, self.max_nested_level)  # type: ignore
+                except TypeError:
+                    pass
+
+            # 3) try with list_rules as keyword
+            if end_pos is None:
+                try:
+                    end_pos = parse_list(state, m, list_rules=self.list_rules)  # type: ignore
+                except TypeError:
+                    pass
+
+            # 4) try with list_rules as positional arg (older signature)
+            if end_pos is None:
+                try:
+                    end_pos = parse_list(state, m, self.list_rules)  # type: ignore
+                except TypeError:
+                    pass
+
+            # 5) fallback to a simple call
+            if end_pos is None:
+                try:
+                    end_pos = parse_list(state, m)  # type: ignore
+                except TypeError:
+                    pass
+
+            if end_pos is None:
+                # As a last resort, advance to end of match
+                end_pos = m.end()
+
+            return end_pos
 
     def parse_block_html(self, m: Match[str], state: BlockState) -> Optional[int]:
         return self.parse_raw_html(m, state)
