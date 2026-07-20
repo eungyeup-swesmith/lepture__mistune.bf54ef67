@@ -83,7 +83,6 @@ class BlockState:
         self.tokens.append(token)
 
     def add_paragraph(self, text: str) -> None:
-        last_token = self.last_token()
         if last_token and last_token['type'] == 'paragraph':
             last_token['text'] += text
         else:
