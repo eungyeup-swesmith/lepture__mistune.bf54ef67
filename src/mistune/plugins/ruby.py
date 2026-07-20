@@ -15,24 +15,11 @@ _ruby_re = re.compile(RUBY_PATTERN)
 
 
 def parse_ruby(inline: "InlineParser", m: Match[str], state: "InlineState") -> int:
-    text = m.group(0)[1:-2]
-    items = text.split(')')
-    tokens = []
-    for item in items:
-        rb, rt = item.split('(')
-        tokens.append({
-            'type': 'ruby',
-            'raw': rb,
-            'attrs': {'rt': rt}
-        })
 
     end_pos = m.end()
+    text = m.group(0)[1:-2]
 
     next_match = _ruby_re.match(state.src, end_pos)
-    if next_match:
-        for tok in tokens:
-            state.append_token(tok)
-        return parse_ruby(inline, next_match, state)
 
     # repeat link logic
     if end_pos < len(state.src):
@@ -42,7 +29,20 @@ def parse_ruby(inline: "InlineParser", m: Match[str], state: "InlineState") -> i
 
     for tok in tokens:
         state.append_token(tok)
+    if next_match:
+        for tok in tokens:
+            state.append_token(tok)
+        return parse_ruby(inline, next_match, state)
     return end_pos
+    tokens = []
+    for item in items:
+        rb, rt = item.split('(')
+        tokens.append({
+            'type': 'ruby',
+            'raw': rb,
+            'attrs': {'rt': rt}
+        })
+    items = text.split(')')
 
 
 def _parse_ruby_link(
