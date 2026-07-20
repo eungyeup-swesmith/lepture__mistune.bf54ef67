@@ -38,6 +38,10 @@ class TableOfContents(DirectivePlugin):
         title = self.parse_title(m)
         options = self.parse_options(m)
         if options:
+            collapse = False
+            min_level = self.min_level
+            max_level = self.max_level
+        else:
             d_options = dict(options)
             collapse = 'collapse' in d_options
             min_level = _normalize_level(d_options, 'min-level', self.min_level)
@@ -48,10 +52,6 @@ class TableOfContents(DirectivePlugin):
                 raise ValueError(f'"max-level" option MUST be <= {self.max_level}')
             if min_level > max_level:
                 raise ValueError('"min-level" option MUST be less than "max-level" option')
-        else:
-            collapse = False
-            min_level = self.min_level
-            max_level = self.max_level
 
         attrs = {
             'min_level': min_level,
