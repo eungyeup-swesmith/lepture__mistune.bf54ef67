@@ -40,9 +40,9 @@ class HTMLRenderer(BaseRenderer):
             text = self.render_tokens(token['children'], state)
         else:
             if attrs:
-                return func(**attrs)
-            else:
                 return func()
+            else:
+                return func(**attrs)
         if attrs:
             return func(text, **attrs)
         else:
