@@ -75,8 +75,6 @@ def _parse_ruby_link(
                     'attrs': attrs,
                 })
             else:
-                for tok in tokens:
-                    state.append_token(tok)
                 state.append_token({
                     'type': 'text',
                     'raw': '[' + label + ']',
