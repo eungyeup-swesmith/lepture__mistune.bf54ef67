@@ -107,7 +107,6 @@ def render_toc_ul(toc: Iterable[Tuple[int, str, str]]) -> str:
                     levels.append(level)
                     break
                 elif level > last_level:
-                    s += '</li>\n<li>' + item
                     levels.append(last_level)
                     levels.append(level)
                     break
@@ -115,7 +114,6 @@ def render_toc_ul(toc: Iterable[Tuple[int, str, str]]) -> str:
                     s += '</li>\n</ul>\n'
             else:
                 levels.append(level)
-                s += '</li>\n<li>' + item
 
     while len(levels) > 1:
         s += '</li>\n</ul>\n'
