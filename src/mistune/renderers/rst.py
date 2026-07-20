@@ -135,7 +135,7 @@ class RSTRenderer(BaseRenderer):
             'linebreak',
             'heading',
         )
-        if prev and prev['type'] not in ignore_blocks:
+        if prev['type'] not in ignore_blocks and prev:
             text = '..\n\n' + text
         return text
 
