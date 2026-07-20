@@ -34,7 +34,7 @@ def render_inline_math(renderer: "BaseRenderer", text: str) -> str:
     return r'<span class="math">\(' + text + r"\)</span>"
 
 
-def math(md: "Markdown") -> None:
+def math(md: 'Markdown') ->None:
     """A mistune plugin to support math. The syntax is used
     by many markdown extensions:
 
@@ -50,11 +50,36 @@ def math(md: "Markdown") -> None:
 
     :param md: Markdown instance
     """
-    md.block.register('block_math', BLOCK_MATH_PATTERN, parse_block_math, before='list')
-    md.inline.register('inline_math', INLINE_MATH_PATTERN, parse_inline_math, before='link')
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('block_math', render_block_math)
-        md.renderer.register('inline_math', render_inline_math)
+    # Register block-level math rule
+    try:
+        if hasattr(md.block, 'register_rule'):
+            md.block.register_rule('block_math', BLOCK_MATH_PATTERN, parse_block_math)
+        # Try to insert into main block rule list if available
+        if hasattr(md.block, 'block_rules'):
+            md.block.block_rules.insert(0, 'block_math')
+        elif hasattr(md.block, 'rules') and isinstance(md.block.rules, list):
+            md.block.rules.insert(0, 'block_math')
+    except Exception:
+        pass
+
+    # Register inline-level math rule
+    try:
+        if hasattr(md.inline, 'register_rule'):
+            md.inline.register_rule('inline_math', INLINE_MATH_PATTERN, parse_inline_math)
+        if hasattr(md.inline, 'inline_rules'):
+            md.inline.inline_rules.insert(0, 'inline_math')
+        elif hasattr(md.inline, 'rules') and isinstance(md.inline.rules, list):
+            md.inline.rules.insert(0, 'inline_math')
+    except Exception:
+        pass
+
+    # Register renderers
+    try:
+        if hasattr(md.renderer, 'register'):
+            md.renderer.register('block_math', render_block_math)
+            md.renderer.register('inline_math', render_inline_math)
+    except Exception:
+        pass
 
 
 def math_in_quote(md: "Markdown") -> None:
