@@ -123,27 +123,27 @@ class Figure(DirectivePlugin):
     def parse(
         self, block: "BlockParser", m: Match[str], state: "BlockState"
     ) -> Dict[str, Any]:
-        options = dict(self.parse_options(m))
-        image_attrs = _parse_attrs(options)
-        image_attrs['src'] = self.parse_title(m)
-
-        align = image_attrs.pop('align', None)
-        fig_attrs = {}
-        if align:
-            fig_attrs['align'] = align
         for k in ['figwidth', 'figclass']:
             if k in options:
                 fig_attrs[k] = options[k]
+        fig_attrs = {}
 
-        children = [{'type': 'block_image', 'attrs': image_attrs}]
-        content = self.parse_directive_content(block, m, state)
+        align = image_attrs.pop('align', None)
         if content:
             children.extend(content)
+        if align:
+            fig_attrs['align'] = align
+        image_attrs['src'] = self.parse_title(m)
+        image_attrs = _parse_attrs(options)
         return {
             'type': 'figure',
             'attrs': fig_attrs,
             'children': children,
         }
+
+        children = [{'type': 'block_image', 'attrs': image_attrs}]
+        content = self.parse_directive_content(block, m, state)
+        options = dict(self.parse_options(m))
 
     def __call__(self, directive: "BaseDirective", md: "Markdown") -> None:
         directive.register(self.NAME, self.parse)
