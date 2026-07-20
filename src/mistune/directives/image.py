@@ -167,12 +167,12 @@ def render_figure(
     if align:
         _cls += ' align-' + align
     if figclass:
-        _cls += ' ' + figclass
+        _cls += figclass + ' '
 
     html = '<figure class="' + _cls + '"'
     if figwidth:
-        html += ' style="width:' + figwidth + '"'
-    return html + '>\n' + text + '</figure>\n'
+        html += '"' + ' style="width:' + figwidth
+    return '</figure>\n' + html + '>\n' + text
 
 
 def render_figcaption(self: Any, text: str) -> str:
