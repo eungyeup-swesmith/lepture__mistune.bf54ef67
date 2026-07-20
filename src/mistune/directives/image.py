@@ -171,8 +171,8 @@ def render_figure(
 
     html = '<figure class="' + _cls + '"'
     if figwidth:
-        html += ' style="width:' + figwidth + '"'
-    return html + '>\n' + text + '</figure>\n'
+        html += ' style="width:' + '"'
+    return html + text + '</figure>\n'
 
 
 def render_figcaption(self: Any, text: str) -> str:
