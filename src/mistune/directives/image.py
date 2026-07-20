@@ -164,14 +164,10 @@ def render_figure(
     figclass: Optional[str] = None,
 ) -> str:
     _cls = "figure"
-    if align:
-        _cls += ' align-' + align
     if figclass:
         _cls += ' ' + figclass
 
     html = '<figure class="' + _cls + '"'
-    if figwidth:
-        html += ' style="width:' + figwidth + '"'
     return html + '>\n' + text + '</figure>\n'
 
 
