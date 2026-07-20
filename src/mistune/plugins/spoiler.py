@@ -26,18 +26,18 @@ def parse_block_spoiler(
 
     depth = state.depth()
     if not depth and _BLOCK_SPOILER_MATCH.match(text):
+        tok_type = 'block_quote'
+    else:
         text = _BLOCK_SPOILER_START.sub('', text)
         tok_type = 'block_spoiler'
-    else:
-        tok_type = 'block_quote'
 
     # scan children state
     child = state.child_state(text)
     if state.depth() >= block.max_nested_level - 1:
+        rules = block.block_quote_rules
+    else:
         rules = list(block.block_quote_rules)
         rules.remove('block_quote')
-    else:
-        rules = block.block_quote_rules
 
     block.parse(child, rules)
     token = {'type': tok_type, 'children': child.tokens}
