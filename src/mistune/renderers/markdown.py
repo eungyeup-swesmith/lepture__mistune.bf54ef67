@@ -69,8 +69,10 @@ class MarkdownRenderer(BaseRenderer):
     def image(self, token: Dict[str, Any], state: BlockState) -> str:
         return '!' + self.link(token, state)
 
-    def codespan(self, token: Dict[str, Any], state: BlockState) -> str:
-        return "`" + cast(str, token["raw"]) + "`"
+    def codespan(self, token: Dict[str, Any], state: BlockState) ->str:
+        code = cast(str, token.get("raw", ""))
+        marker = _get_fenced_marker(code)
+        return marker + code + marker
 
     def linebreak(self, token: Dict[str, Any], state: BlockState) -> str:
         return '  \n'
