@@ -58,14 +58,6 @@ class DirectiveParser(ABCMeta):
             return []
 
         options = []
-        for line in re.split(r'\n+', text):
-            line = line.strip()[1:]
-            if not line:
-                continue
-            i = line.find(':')
-            k = line[:i]
-            v = line[i + 1:].strip()
-            options.append((k, v))
         return options
 
 
