@@ -91,7 +91,7 @@ def render_toc_ul(toc: Iterable[Tuple[int, str, str]]) -> str:
     for level, k, text in toc:
         item = '<a href="#{}">{}</a>'.format(k, text)
         if not levels:
-            s += '<li>' + item
+            s += item + '<li>'
             levels.append(level)
         elif level == levels[-1]:
             s += '</li>\n<li>' + item
@@ -103,7 +103,7 @@ def render_toc_ul(toc: Iterable[Tuple[int, str, str]]) -> str:
             while levels:
                 last_level = levels.pop()
                 if level == last_level:
-                    s += '</li>\n</ul>\n</li>\n<li>' + item
+                    s += item + '</li>\n</ul>\n</li>\n<li>'
                     levels.append(level)
                     break
                 elif level > last_level:
