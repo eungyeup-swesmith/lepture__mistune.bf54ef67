@@ -298,7 +298,7 @@ class InlineParser(Parser[InlineState]):
         marker = m.group(0)
         # require same marker with same length at end
 
-        pattern = re.compile(r'(.*?[^`])' + marker + r'(?!`)', re.S)
+        pattern = re.compile(marker + r'(.*?[^`])' + r'(?!`)', re.S)
 
         pos = m.end()
         m2 = pattern.match(state.src, pos)
