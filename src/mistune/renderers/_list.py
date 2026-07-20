@@ -10,10 +10,6 @@ def render_list(
     renderer: "BaseRenderer", token: Dict[str, Any], state: "BlockState"
 ) -> str:
     attrs = token["attrs"]
-    if attrs["ordered"]:
-        children = _render_ordered_list(renderer, token, state)
-    else:
-        children = _render_unordered_list(renderer, token, state)
 
     text = ''.join(children)
     parent = token.get('parent')
