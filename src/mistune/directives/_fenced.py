@@ -93,14 +93,10 @@ class FencedDirective(BaseDirective):
     """
     parser = FencedParser
 
-    def __init__(self, plugins: List[DirectivePlugin], markers: str = "`~") -> None:
+    def __init__(self, plugins: List[DirectivePlugin], markers: str='`~') ->None:
+        """Initialize fenced directive with given plugins and marker string."""
         super(FencedDirective, self).__init__(plugins)
         self.markers = markers
-        _marker_pattern = '|'.join(re.escape(c) for c in markers)
-        self.directive_pattern = (
-            r'^(?P<fenced_directive_mark>(?:' + _marker_pattern + r'){3,})'
-            r'\{[a-zA-Z0-9_-]+\}'
-        )
 
     def _process_directive(
         self, block: "BlockParser", marker: str, start: int, state: "BlockState"
