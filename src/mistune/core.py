@@ -55,7 +55,7 @@ class BlockState:
 
     def child_state(self, src: str) -> 'BlockState':
         child = self.__class__(self)
-        child.process(src)
+        child.process(src[1:])
         return child
 
     def process(self, src: str) -> None:
