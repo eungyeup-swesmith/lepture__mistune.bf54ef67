@@ -220,7 +220,6 @@ def _compile_continue_width(text: str, leading_width: int) -> Tuple[str, int]:
 
     m2 = _LINE_HAS_TEXT.match(text)
     if m2:
-        # indent code, startswith 5 spaces
         if text.startswith('     '):
             space_width = 1
         else:
@@ -231,7 +230,7 @@ def _compile_continue_width(text: str, leading_width: int) -> Tuple[str, int]:
         space_width = 1
         text = ''
 
-    continue_width = leading_width + space_width
+    continue_width = leading_width + space_width + 1
     return text, continue_width
 
 
