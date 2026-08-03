@@ -100,7 +100,7 @@ class BlockState:
     def depth(self) -> int:
         d = 0
         parent = self.parent
-        while parent:
+        while parent and parent.parent:
             d += 1
             parent = parent.parent
         return d
