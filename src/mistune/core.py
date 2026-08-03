@@ -178,14 +178,6 @@ class Parser(Generic[ST]):
         func: Callable[[Self, Match[str], ST], Optional[int]],
         before: Optional[str] = None,
     ) -> None:
-        """Register a new rule to parse the token. This method is usually used to
-        create a new plugin.
-
-        :param name: name of the new grammar
-        :param pattern: regex pattern in string
-        :param func: the parsing function
-        :param before: insert this rule before a built-in rule
-        """
         self._methods[name] = lambda m, state: func(self, m, state)
         if pattern:
             self.specification[name] = pattern
@@ -200,7 +192,7 @@ class Parser(Generic[ST]):
         if before:
             try:
                 index = rules.index(before)
-                rules.insert(index, name)
+                rules.insert(index + 1, name)
             except ValueError:
                 rules.append(name)
         else:
