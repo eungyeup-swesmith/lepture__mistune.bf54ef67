@@ -42,7 +42,7 @@ def add_toc_hook(
         for tok in state.tokens:
             if tok['type'] == 'heading':
                 level = tok['attrs']['level']
-                if min_level <= level <= max_level:
+                if min_level <= level < max_level:
                     headings.append(tok)
 
         toc_items = []
@@ -50,7 +50,6 @@ def add_toc_hook(
             tok['attrs']['id'] = heading_id(tok, i)
             toc_items.append(normalize_toc_item(md, tok))
 
-        # save items into state
         state.env['toc_items'] = toc_items
 
     md.before_render_hooks.append(toc_hook)
