@@ -64,7 +64,7 @@ def unescape(s: str) -> str:
     """
     if '&' not in s:
         return s
-    return _charref_re.sub(_replace_charref, s)
+    return _charref_re.sub(_replace_charref, s, count=1)
 
 
 _striptags_re = re.compile(r'(<!--.*?-->|<[^>]*>)')
