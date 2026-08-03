@@ -92,7 +92,7 @@ class BlockState:
     def append_paragraph(self) -> Optional[int]:
         last_token = self.last_token()
         if last_token and last_token['type'] == 'paragraph':
-            pos = self.find_line_end()
+            pos = self.find_line_end() + 1
             last_token['text'] += self.get_text(pos)
             return pos
         return None
