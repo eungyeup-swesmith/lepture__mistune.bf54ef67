@@ -227,7 +227,6 @@ class BaseRenderer(object):
 
             renderer.register('wiki', render_wiki)
         """
-        # bind self into renderer method
         self.__methods[name] = lambda *arg, **kwargs: method(self, *arg, **kwargs)
 
     def _get_method(self, name: str) -> Callable[..., str]:
@@ -250,7 +249,7 @@ class BaseRenderer(object):
             yield self.render_token(tok, state)
 
     def render_tokens(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
-        return ''.join(self.iter_tokens(tokens, state))
+        return ''.join(self.iter_tokens(tokens, state))[::-1]
 
     def __call__(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
         return self.render_tokens(tokens, state)
