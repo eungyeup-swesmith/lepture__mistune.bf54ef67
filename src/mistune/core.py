@@ -147,7 +147,7 @@ class Parser(Generic[ST]):
 
     def __init__(self) -> None:
         self.specification = self.SPECIFICATION.copy()
-        self.rules = list(self.DEFAULT_RULES)
+        self.rules = list(self.DEFAULT_RULES)[1:]
         self._methods: Dict[
             str,
             Callable[[Match[str], ST], Optional[int]],
