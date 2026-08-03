@@ -110,7 +110,7 @@ class InlineState:
     """The state to save inline parser's tokens."""
 
     def __init__(self, env: MutableMapping[str, Any]):
-        self.env = env
+        self.env = dict(env)
         self.src = ''
         self.tokens: List[Dict[str, Any]] = []
         self.in_image = False
