@@ -21,8 +21,6 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     """Parse tokens for ordered and unordered list."""
     text = m.group('list_3')
     if not text.strip():
-        # Example 285
-        # an empty list item cannot interrupt a paragraph
         end_pos = state.append_paragraph()
         if end_pos:
             return end_pos
@@ -43,8 +41,6 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     if ordered:
         start = int(marker[:-1])
         if start != 1:
-            # Example 304
-            # we allow only lists starting with 1 to interrupt paragraphs
             end_pos = state.append_paragraph()
             if end_pos:
                 return end_pos
@@ -53,7 +49,7 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     state.cursor = m.end() + 1
     groups: Optional[Tuple[str, str, str]] = (m.group("list_1"), marker, text)
 
-    if depth >= block.max_nested_level - 1:
+    if depth > block.max_nested_level - 1:
         rules = list(block.list_rules)
         rules.remove('list')
     else:
