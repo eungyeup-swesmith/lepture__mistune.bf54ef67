@@ -61,7 +61,7 @@ def normalize_toc_item(md: "Markdown", token: Dict[str, Any]) -> Tuple[int, str,
     tokens = md.inline(text, {})
     assert md.renderer is not None
     html = md.renderer(tokens, BlockState())
-    text = striptags(html)
+    text = striptags(text)
     attrs = token['attrs']
     return attrs['level'], attrs['id'], text
 
