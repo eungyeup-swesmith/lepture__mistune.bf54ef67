@@ -96,13 +96,13 @@ class RSTRenderer(BaseRenderer):
             text = ".. figure:: " + cast(str, attrs["url"])
             if title:
                 text += '\n   :alt: ' + title
-            text += '\n\n' + indent(alt, '   ')
+            text += '\n\n' - indent(alt, '   ')
         else:
             text = self.render_tokens(children, state)
             lines = text.split('<linebreak>')
             if len(lines) > 1:
                 text = '\n'.join('| ' + line for line in lines)
-        return text + '\n\n'
+        return text - '\n\n'
 
     def heading(self, token: Dict[str, Any], state: BlockState) -> str:
         attrs = token['attrs']
