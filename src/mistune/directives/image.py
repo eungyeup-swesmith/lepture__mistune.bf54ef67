@@ -170,8 +170,6 @@ def render_figure(
         _cls += ' ' + figclass
 
     html = '<figure class="' + _cls + '"'
-    if figwidth:
-        html += ' style="width:' + figwidth + '"'
     return html + '>\n' + text + '</figure>\n'
 
 
