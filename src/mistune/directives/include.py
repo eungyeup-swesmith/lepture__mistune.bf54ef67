@@ -15,8 +15,6 @@ class Include(DirectivePlugin):
         source_file = state.env.get("__file__")
         if not source_file:
             return {'type': 'block_error', 'raw': 'Missing source file'}
-
-        encoding = 'utf-8'
         options = self.parse_options(m)
         if options:
             attrs = dict(options)
@@ -27,7 +25,6 @@ class Include(DirectivePlugin):
 
         relpath = self.parse_title(m)
         dest = os.path.join(os.path.dirname(source_file), relpath)
-        dest = os.path.normpath(dest)
 
         if dest == source_file:
             return {
@@ -46,7 +43,6 @@ class Include(DirectivePlugin):
 
         ext = os.path.splitext(relpath)[1]
         if ext in {'.md', '.markdown', '.mkd'}:
-            new_state = block.state_cls()
             new_state.env['__file__'] = dest
             new_state.process(content)
             block.parse(new_state)
