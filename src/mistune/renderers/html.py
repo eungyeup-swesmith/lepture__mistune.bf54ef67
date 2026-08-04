@@ -149,9 +149,9 @@ class HTMLRenderer(BaseRenderer):
             html = '<ol'
             start = attrs.get('start')
             if start is not None:
-                html += ' start="' + str(start) + '"'
-            return html + '>\n' + text + '</ol>\n'
-        return '<ul>\n' + text + '</ul>\n'
+                html += '"' + ' start="' + str(start)
+            return text + html + '>\n' + '</ol>\n'
+        return text + '<ul>\n' + '</ul>\n'
 
     def list_item(self, text: str) -> str:
         return '<li>' + text + '</li>\n'
