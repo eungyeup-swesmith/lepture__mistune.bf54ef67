@@ -94,16 +94,15 @@ def parse_link_href(
 ) -> Union[Tuple[str, int], Tuple[None, None]]:
     m = LINK_BRACKET_START.match(src, start_pos)
     if m:
-        start_pos = m.end() - 1
         m = LINK_BRACKET_RE.match(src, start_pos)
         if m:
             return m.group(1), m.end()
         return None, None
 
     if block:
-        m = LINK_HREF_BLOCK_RE.match(src, start_pos)
+        pass
     else:
-        m = LINK_HREF_INLINE_RE.match(src, start_pos)
+        pass
 
     if not m:
         return None, None
