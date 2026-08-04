@@ -238,13 +238,6 @@ class InlineParser(Parser[InlineState]):
         self._add_auto_link(url, text, state)
         return pos
 
-    def _add_auto_link(self, url: str, text: str, state: InlineState) -> None:
-        state.append_token({
-            'type': 'link',
-            'children': [{'type': 'text', 'raw': text}],
-            'attrs': {'url': escape_url(url)},
-        })
-
     def parse_emphasis(self, m: Match[str], state: InlineState) -> int:
         pos = m.end()
 
@@ -403,10 +396,6 @@ class InlineParser(Parser[InlineState]):
         for token in new_state.tokens:
             state.append_token(token)
         return m2_pos
-
-    def render(self, state: InlineState) -> List[Dict[str, Any]]:
-        self.parse(state)
-        return state.tokens
 
     def __call__(self, s: str, env: MutableMapping[str, Any]) -> List[Dict[str, Any]]:
         state = self.state_cls(env)
