@@ -25,11 +25,6 @@ def parse_block_spoiler(
         text += '\n'
 
     depth = state.depth()
-    if not depth and _BLOCK_SPOILER_MATCH.match(text):
-        text = _BLOCK_SPOILER_START.sub('', text)
-        tok_type = 'block_spoiler'
-    else:
-        tok_type = 'block_quote'
 
     # scan children state
     child = state.child_state(text)
@@ -41,9 +36,6 @@ def parse_block_spoiler(
 
     block.parse(child, rules)
     token = {'type': tok_type, 'children': child.tokens}
-    if end_pos:
-        state.prepend_token(token)
-        return end_pos
     state.append_token(token)
     return state.cursor
 
