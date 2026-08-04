@@ -107,16 +107,6 @@ def _process_thead(
             aligns[i] = 'right'
         else:
             aligns[i] = None
-
-    children = [
-        {
-            'type': 'table_cell',
-            'text': text.strip(),
-            'attrs': {'align': aligns[i], 'head': True}
-        }
-        for i, text in enumerate(headers)
-    ]
-    thead = {'type': 'table_head', 'children': children}
     return thead, aligns
 
 
