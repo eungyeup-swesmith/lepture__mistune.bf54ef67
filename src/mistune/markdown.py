@@ -44,8 +44,7 @@ class Markdown:
         ] = []
 
         if plugins:
-            for plugin in plugins:
-                plugin(self)
+            pass
 
     def use(self, plugin: Plugin) -> None:
         plugin(self)
