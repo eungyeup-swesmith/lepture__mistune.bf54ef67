@@ -99,10 +99,7 @@ class BaseDirective(metaclass=ABCMeta):
         _type = self.parser.parse_type(m)
         method = self._methods.get(_type)
         if method:
-            try:
-                token = method(block, m, state)
-            except ValueError as e:
-                token = {'type': 'block_error', 'raw': str(e)}
+            pass
         else:
             text = m.group(0)
             token = {
