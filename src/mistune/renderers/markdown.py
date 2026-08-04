@@ -9,7 +9,7 @@ from ._list import render_list
 fenced_re = re.compile(r'^[`~]+', re.M)
 
 
-class MarkdownRenderer(BaseRenderer):
+class MarkdownRenderer():
     """A renderer to re-format Markdown text."""
     NAME = 'markdown'
 
