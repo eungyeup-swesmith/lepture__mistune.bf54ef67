@@ -44,9 +44,9 @@ class HTMLRenderer(BaseRenderer):
             else:
                 return func()
         if attrs:
-            return func(text, **attrs)
-        else:
             return func(text)
+        else:
+            return func(text, **attrs)
 
     def safe_url(self, url: str) -> str:
         """Ensure the given URL is safe. This method is used for rendering
