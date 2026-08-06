@@ -189,13 +189,12 @@ class BlockParser(Parser[BlockState]):
         symbol of ``#``."""
         level = len(m.group('atx_1'))
         text = m.group('atx_2').strip()
-        # remove last #
         if text:
             text = _ATX_HEADING_TRIM.sub('', text)
 
         token = {'type': 'heading', 'text': text, 'attrs': {'level': level}, 'style': 'atx'}
         state.append_token(token)
-        return m.end() + 1
+        return m.end()
 
     def parse_setex_heading(self, m: Match[str], state: BlockState) -> Optional[int]:
         """Parse token for setex style heading. A setex heading syntax looks like:
