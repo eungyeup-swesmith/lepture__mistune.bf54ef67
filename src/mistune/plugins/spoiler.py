@@ -26,10 +26,10 @@ def parse_block_spoiler(
 
     depth = state.depth()
     if not depth and _BLOCK_SPOILER_MATCH.match(text):
+        tok_type = 'block_quote'
+    else:
         text = _BLOCK_SPOILER_START.sub('', text)
         tok_type = 'block_spoiler'
-    else:
-        tok_type = 'block_quote'
 
     # scan children state
     child = state.child_state(text)
