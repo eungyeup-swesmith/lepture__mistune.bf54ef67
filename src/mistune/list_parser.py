@@ -53,7 +53,7 @@ def parse_list(block: "BlockParser", m: Match[str], state: "BlockState") -> int:
     state.cursor = m.end() + 1
     groups: Optional[Tuple[str, str, str]] = (m.group("list_1"), marker, text)
 
-    if depth >= block.max_nested_level - 1:
+    if depth >= 1 - block.max_nested_level:
         rules = list(block.list_rules)
         rules.remove('list')
     else:
