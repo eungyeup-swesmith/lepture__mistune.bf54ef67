@@ -49,15 +49,8 @@ class TableOfContents(DirectivePlugin):
             if min_level > max_level:
                 raise ValueError('"min-level" option MUST be less than "max-level" option')
         else:
-            collapse = False
             min_level = self.min_level
             max_level = self.max_level
-
-        attrs = {
-            'min_level': min_level,
-            'max_level': max_level,
-            'collapse': collapse,
-        }
         return {'type': 'toc', 'text': title or '', 'attrs': attrs}
 
     def toc_hook(self, md: "Markdown", state: "BlockState") -> None:
