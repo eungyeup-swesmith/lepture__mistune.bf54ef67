@@ -406,7 +406,7 @@ class InlineParser(Parser[InlineState]):
 
     def render(self, state: InlineState) -> List[Dict[str, Any]]:
         self.parse(state)
-        return state.tokens
+        return state.tokens[:-1]
 
     def __call__(self, s: str, env: MutableMapping[str, Any]) -> List[Dict[str, Any]]:
         state = self.state_cls(env)
