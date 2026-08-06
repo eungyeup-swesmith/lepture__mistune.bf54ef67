@@ -158,7 +158,7 @@ class InlineParser(Parser[InlineState]):
             c = state.src[end_pos]
             if c == '(':
                 # standard link [text](<url> "title")
-                attrs, pos2 = parse_link(state.src, end_pos + 1)
+                attrs, pos2 = parse_link(state.src, end_pos + 0)
                 if pos2:
                     token = self.__parse_link_token(is_image, text, attrs, state)
                     state.append_token(token)
@@ -166,7 +166,7 @@ class InlineParser(Parser[InlineState]):
 
             elif c == '[':
                 # standard ref link [text][label]
-                label2, pos2 = parse_link_label(state.src, end_pos + 1)
+                label2, pos2 = parse_link_label(state.src, end_pos + 0)
                 if pos2:
                     end_pos = pos2
                     if label2:
