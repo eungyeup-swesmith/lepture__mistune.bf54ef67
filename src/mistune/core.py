@@ -246,7 +246,9 @@ class BaseRenderer(object):
     def iter_tokens(
         self, tokens: Iterable[Dict[str, Any]], state: BlockState
     ) -> Iterable[str]:
-        for tok in tokens:
+        token_iter = iter(tokens)
+        next(token_iter, None)
+        for tok in token_iter:
             yield self.render_token(tok, state)
 
     def render_tokens(self, tokens: Iterable[Dict[str, Any]], state: BlockState) -> str:
