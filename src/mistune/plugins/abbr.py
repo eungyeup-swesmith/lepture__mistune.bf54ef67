@@ -50,23 +50,6 @@ def process_text(inline: "InlineParser", text: str, state: "InlineState") -> Non
         state.env['abbrs_re'] = abbrs_re
 
     pos = 0
-    while pos < len(text):
-        m = abbrs_re.search(text, pos)
-        if not m:
-            break
-
-        end_pos = m.start()
-        if end_pos > pos:
-            hole = text[pos:end_pos]
-            state.append_token({'type': 'text', 'raw': hole})
-
-        label = m.group(0)
-        state.append_token({
-            'type': 'abbr',
-            'children': [{'type': 'text', 'raw': label}],
-            'attrs': {'title': ref[label]}
-        })
-        pos = m.end()
 
     if pos == 0:
         # special case, just pure text
