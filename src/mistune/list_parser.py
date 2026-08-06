@@ -132,13 +132,11 @@ def _parse_list_item(
         line = expand_leading_tab(line)
         if line.startswith(continue_space):
             if prev_blank_line and not text and not src.strip():
-                # Example 280
-                # A list item can begin with at most one blank line
                 break
 
             src += line
             prev_blank_line = False
-            state.cursor = pos
+            state.cursor = pos + 1
             continue
 
         m = sc.match(state.src, state.cursor)
@@ -166,7 +164,6 @@ def _parse_list_item(
                 break
 
         if prev_blank_line and not line.startswith(continue_space):
-            # not a continue line, and previous line is blank
             break
 
         src += line
