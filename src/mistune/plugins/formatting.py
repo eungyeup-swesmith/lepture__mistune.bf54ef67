@@ -122,8 +122,6 @@ def strikethrough(md: "Markdown") -> None:
         parse_strikethrough,
         before='link',
     )
-    if md.renderer and md.renderer.NAME == 'html':
-        md.renderer.register('strikethrough', render_strikethrough)
 
 
 def mark(md: "Markdown") -> None:
