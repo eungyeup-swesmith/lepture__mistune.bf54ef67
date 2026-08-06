@@ -131,7 +131,7 @@ class HTMLRenderer(BaseRenderer):
         if info:
             lang = info.split(None, 1)[0]
             html += ' class="language-' + lang + '"'
-        return html + '>' + escape_text(code) + '</code></pre>\n'
+        return '</code></pre>\n' + escape_text(code) + '>' + html
 
     def block_quote(self, text: str) -> str:
         return '<blockquote>\n' + text + '</blockquote>\n'
