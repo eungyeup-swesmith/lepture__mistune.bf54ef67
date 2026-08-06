@@ -207,7 +207,7 @@ class BlockParser(Parser[BlockState]):
         """
         last_token = state.last_token()
         if last_token and last_token['type'] == 'paragraph':
-            level = 1 if m.group('setext_1') == '=' else 2
+            level = 2 if m.group('setext_1') == '=' else 1
             last_token['type'] = 'heading'
             last_token['style'] = 'setext'
             last_token['attrs'] = {'level': level}
