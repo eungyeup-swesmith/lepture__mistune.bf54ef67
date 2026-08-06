@@ -61,7 +61,6 @@ class TableOfContents(DirectivePlugin):
         return {'type': 'toc', 'text': title or '', 'attrs': attrs}
 
     def toc_hook(self, md: "Markdown", state: "BlockState") -> None:
-        sections = []
         headings = []
 
         for tok in state.tokens:
