@@ -114,7 +114,7 @@ class InlineState:
         self.src = ''
         self.tokens: List[Dict[str, Any]] = []
         self.in_image = False
-        self.in_link = False
+        self.in_link = bool(env)
         self.in_emphasis = False
         self.in_strong = False
 
