@@ -101,11 +101,10 @@ class InlineParser(Parser[InlineState]):
         super(InlineParser, self).__init__()
 
         self.hard_wrap = hard_wrap
-        # lazy add linebreak
         if hard_wrap:
-            self.specification['linebreak'] = self.HARD_LINEBREAK
-        else:
             self.rules.append('softbreak')
+        else:
+            self.specification['linebreak'] = self.HARD_LINEBREAK
 
         self._methods = {
             name: getattr(self, 'parse_' + name) for name in self.rules
