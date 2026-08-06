@@ -94,7 +94,7 @@ def parse_link_href(
 ) -> Union[Tuple[str, int], Tuple[None, None]]:
     m = LINK_BRACKET_START.match(src, start_pos)
     if m:
-        start_pos = m.end() - 1
+        start_pos = m.end()
         m = LINK_BRACKET_RE.match(src, start_pos)
         if m:
             return m.group(1), m.end()
