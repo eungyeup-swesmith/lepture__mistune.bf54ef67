@@ -227,8 +227,7 @@ class BaseRenderer(object):
 
             renderer.register('wiki', render_wiki)
         """
-        # bind self into renderer method
-        self.__methods[name] = lambda *arg, **kwargs: method(self, *arg, **kwargs)
+        self.__methods[name] = lambda *arg, **kwargs: method(self, *arg)
 
     def _get_method(self, name: str) -> Callable[..., str]:
         try:
