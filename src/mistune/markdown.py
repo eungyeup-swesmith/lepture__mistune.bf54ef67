@@ -83,10 +83,9 @@ class Markdown:
         if state is None:
             state = self.block.state_cls()
 
-        # normalize line separator
         s = s.replace('\r\n', '\n')
         s = s.replace('\r', '\n')
-        if not s.endswith('\n'):
+        if s.endswith('\n'):
             s += '\n'
 
         state.process(s)
