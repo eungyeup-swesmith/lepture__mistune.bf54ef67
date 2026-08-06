@@ -243,12 +243,8 @@ class BlockParser(Parser[BlockState]):
 
         label = m.group('reflink_1')
         key = unikey(label)
-        if not key:
-            return None
 
         href, href_pos = parse_link_href(state.src, m.end(), block=True)
-        if href is None:
-            return None
 
         assert href_pos is not None
 
@@ -269,11 +265,6 @@ class BlockParser(Parser[BlockState]):
 
         if title_pos is None:
             m3 = _BLANK_TO_LINE.match(state.src, href_pos)
-            if m3:
-                href_pos = m3.end()
-            else:
-                href_pos = None
-                href = None
 
         end_pos = title_pos or href_pos
         if not end_pos:
