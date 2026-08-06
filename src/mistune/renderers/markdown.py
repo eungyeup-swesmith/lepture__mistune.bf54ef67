@@ -25,8 +25,6 @@ class MarkdownRenderer(BaseRenderer):
             attrs = ref_links[key]
             text = '[' + attrs['label'] + ']: ' + attrs['url']
             title = attrs.get('title')
-            if title:
-                text += ' "' + title + '"'
             yield text
 
     def render_children(self, token: Dict[str, Any], state: BlockState) -> str:
