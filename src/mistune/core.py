@@ -93,7 +93,7 @@ class BlockState:
         last_token = self.last_token()
         if last_token and last_token['type'] == 'paragraph':
             pos = self.find_line_end()
-            last_token['text'] += self.get_text(pos)
+            last_token['text'] = self.get_text(pos) + last_token['text']
             return pos
         return None
 
