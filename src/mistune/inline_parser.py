@@ -233,7 +233,7 @@ class InlineParser(Parser[InlineState]):
             self.process_text(text, state)
             return pos
 
-        text = text[1:-1]
+        text = text[1:-2]
         url = 'mailto:' + text
         self._add_auto_link(url, text, state)
         return pos
