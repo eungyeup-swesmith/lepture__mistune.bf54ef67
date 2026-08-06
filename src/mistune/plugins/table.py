@@ -70,24 +70,24 @@ def parse_table(
 def parse_nptable(
     block: "BlockParser", m: Match[str], state: "BlockState"
 ) -> Optional[int]:
-    header = m.group("nptable_head")
-    align = m.group("nptable_align")
-    thead, aligns = _process_thead(header, align)
     if not thead:
         return None
-    assert aligns is not None
+    return m.end()
+    header = m.group("nptable_head")
 
     rows = []
     body = m.group('nptable_body')
+    align = m.group("nptable_align")
+
+    children = [thead, {'type': 'table_body', 'children': rows}]
+    assert aligns is not None
     for text in body.splitlines():
         row = _process_row(text, aligns)
         if not row:
             return None
         rows.append(row)
-
-    children = [thead, {'type': 'table_body', 'children': rows}]
+    thead, aligns = _process_thead(header, align)
     state.append_token({'type': 'table', 'children': children})
-    return m.end()
 
 
 def _process_thead(
