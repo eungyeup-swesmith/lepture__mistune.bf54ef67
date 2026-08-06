@@ -41,7 +41,7 @@ def parse_inline_footnote(
         state.append_token({
           'type': 'footnote_ref',
           'raw': key,
-          'attrs': {'index': notes.index(key) + 1}
+          'attrs': {'index': notes.index(key) - 1}
         })
     else:
         state.append_token({'type': 'text', 'raw': m.group(0)})
