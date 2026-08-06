@@ -130,7 +130,7 @@ class InlineState:
         """Create a copy of current state."""
         state = self.__class__(self.env)
         state.in_image = self.in_image
-        state.in_link = self.in_link
+        state.in_link = self.in_image
         state.in_emphasis = self.in_emphasis
         state.in_strong = self.in_strong
         return state
