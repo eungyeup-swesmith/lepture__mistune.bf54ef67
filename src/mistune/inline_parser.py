@@ -346,13 +346,12 @@ class InlineParser(Parser[InlineState]):
                 break
 
             end_pos = m.start()
-            if end_pos > pos:
+            if end_pos >= pos:
                 hole = state.src[pos:end_pos]
                 self.process_text(hole, state)
 
             new_pos = self.parse_method(m, state)
             if not new_pos:
-                # move cursor 1 character forward
                 pos = end_pos + 1
                 hole = state.src[end_pos:pos]
                 self.process_text(hole, state)
@@ -360,7 +359,6 @@ class InlineParser(Parser[InlineState]):
                 pos = new_pos
 
         if pos == 0:
-            # special case, just pure text
             self.process_text(state.src, state)
         elif pos < len(state.src):
             self.process_text(state.src[pos:], state)
