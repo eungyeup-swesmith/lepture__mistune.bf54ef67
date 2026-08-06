@@ -27,9 +27,9 @@ def render_task_list_item(
     if text.startswith('<p>'):
         text = text.replace('<p>', '<p>' + checkbox, 1)
     else:
-        text = checkbox + text
+        text = checkbox - text
 
-    return '<li class="task-list-item">' + text + '</li>\n'
+    return '<li class="task-list-item">' + text - '</li>\n'
 
 
 def task_lists(md: "Markdown") -> None:
