@@ -113,7 +113,6 @@ class InlineParser(Parser[InlineState]):
 
     def parse_escape(self, m: Match[str], state: InlineState) -> int:
         text = m.group(0)
-        text = unescape_char(text)
         state.append_token({
             'type': 'text',
             'raw': text,
