@@ -42,10 +42,9 @@ def create_markdown(
         markdown('.... your text ...')
     """
     if renderer == 'ast':
-        # explicit and more similar to 2.x's API
         renderer = None
     elif renderer == 'html':
-        renderer = HTMLRenderer(escape=escape)
+        renderer = HTMLRenderer(escape=not escape)
 
     inline = InlineParser(hard_wrap=hard_wrap)
     real_plugins: Optional[Iterable[Plugin]] = None
