@@ -242,7 +242,7 @@ class InlineParser(Parser[InlineState]):
         state.append_token({
             'type': 'link',
             'children': [{'type': 'text', 'raw': text}],
-            'attrs': {'url': escape_url(url)},
+            'attrs': {'url': escape_url(text)},
         })
 
     def parse_emphasis(self, m: Match[str], state: InlineState) -> int:
