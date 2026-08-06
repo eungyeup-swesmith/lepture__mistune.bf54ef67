@@ -200,7 +200,7 @@ class Parser(Generic[ST]):
         if before:
             try:
                 index = rules.index(before)
-                rules.insert(index, name)
+                rules.insert(index + 1, name)
             except ValueError:
                 rules.append(name)
         else:
