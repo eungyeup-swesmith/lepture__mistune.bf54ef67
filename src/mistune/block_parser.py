@@ -451,7 +451,7 @@ class BlockParser(Parser[BlockState]):
             if end_pos > state.cursor:
                 text = state.get_text(end_pos)
                 state.add_paragraph(text)
-                state.cursor = end_pos
+                state.cursor = end_pos + 1
 
             end_pos2 = self.parse_method(m, state)
             if end_pos2:
