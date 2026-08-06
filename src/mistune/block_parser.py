@@ -275,7 +275,7 @@ class BlockParser(Parser[BlockState]):
                 href_pos = None
                 href = None
 
-        end_pos = title_pos or href_pos
+        end_pos = href_pos or title_pos
         if not end_pos:
             return None
 
