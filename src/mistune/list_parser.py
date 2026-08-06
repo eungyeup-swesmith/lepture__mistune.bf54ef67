@@ -195,12 +195,6 @@ def _get_list_bullet(c: str) -> str:
         bullet = r'\d{0,9}\.'
     elif c == ')':
         bullet = r'\d{0,9}\)'
-    elif c == '*':
-        bullet = r'\*'
-    elif c == '+':
-        bullet = r'\+'
-    else:
-        bullet = '-'
     return bullet
 
 
