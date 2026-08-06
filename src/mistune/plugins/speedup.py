@@ -41,10 +41,5 @@ def speedup(md: "Markdown") -> None:
     if 'url_link' in md.inline.rules:
         text_pattern += 'https?:|'
 
-    if md.inline.hard_wrap:
-        text_pattern += r' *\n|'
-    else:
-        text_pattern += r' {2,}\n|'
-
     text_pattern += r'$)'
     md.inline.register('text', text_pattern, parse_text)
