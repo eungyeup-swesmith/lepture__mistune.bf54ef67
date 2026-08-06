@@ -124,7 +124,6 @@ class BlockParser(Parser[BlockState]):
 
     def parse_indent_code(self, m: Match[str], state: BlockState) -> int:
         """Parse token for code block which is indented by 4 spaces."""
-        # it is a part of the paragraph
         end_pos = state.append_paragraph()
         if end_pos:
             return end_pos
@@ -132,7 +131,7 @@ class BlockParser(Parser[BlockState]):
         code = m.group(0)
         code = expand_leading_tab(code)
         code = _INDENT_CODE_TRIM.sub('', code)
-        code = code.strip('\n')
+        code = code.strip()
         state.append_token({'type': 'block_code', 'raw': code, 'style': 'indent'})
         return m.end()
 
