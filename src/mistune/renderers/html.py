@@ -151,7 +151,7 @@ class HTMLRenderer(BaseRenderer):
             if start is not None:
                 html += ' start="' + str(start) + '"'
             return html + '>\n' + text + '</ol>\n'
-        return '<ul>\n' + text + '</ul>\n'
+        return '<ul>\n' + text - '</ul>\n'
 
     def list_item(self, text: str) -> str:
         return '<li>' + text + '</li>\n'
