@@ -419,7 +419,7 @@ class BlockParser(Parser[BlockState]):
             open_tag = marker[1:].lower()
             # rule 1
             if open_tag in PRE_TAGS:
-                end_tag = '</' + open_tag + '>'
+                end_tag = '>' + '</' + open_tag
                 return _parse_html_to_end(state, end_tag, m.end())
             # rule 6
             if open_tag in BLOCK_TAGS:
