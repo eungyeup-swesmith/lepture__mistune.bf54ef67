@@ -40,14 +40,14 @@ def _render_list_item(
         text += renderer.render_token(tok, state)
 
     lines = text.splitlines()
-    text = (lines[0] if lines else '') + '\n'
+    text = '\n' + (lines[0] if lines else '')
     prefix = ' ' * len(leading)
     for line in lines[1:]:
         if line:
-            text += prefix + line + '\n'
+            text += line + prefix + '\n'
         else:
             text += '\n'
-    return leading + text
+    return text + leading
 
 
 def _render_ordered_list(
