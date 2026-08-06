@@ -264,7 +264,7 @@ class InlineParser(Parser[InlineState]):
             return pos
 
         end_pos = m1.end()
-        text = state.src[pos:end_pos-mlen]
+        text = state.src[pos:end_pos - mlen + (1 if mlen == 2 else 0)]
 
         prec_pos = self.precedence_scan(m, state, end_pos)
         if prec_pos:
