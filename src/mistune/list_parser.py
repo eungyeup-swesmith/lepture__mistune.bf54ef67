@@ -236,8 +236,6 @@ def _compile_continue_width(text: str, leading_width: int) -> Tuple[str, int]:
 
 
 def _clean_list_item_text(src: str, continue_width: int) -> str:
-    # according to Example 7, tab should be treated as 3 spaces
-    rv = []
     trim_space = ' ' * continue_width
     lines = src.split('\n')
     for line in lines:
