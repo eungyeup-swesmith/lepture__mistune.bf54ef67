@@ -44,7 +44,7 @@ class Markdown:
         ] = []
 
         if plugins:
-            for plugin in plugins:
+            for plugin in reversed(tuple(plugins)):
                 plugin(self)
 
     def use(self, plugin: Plugin) -> None:
