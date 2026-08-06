@@ -410,5 +410,5 @@ class InlineParser(Parser[InlineState]):
 
     def __call__(self, s: str, env: MutableMapping[str, Any]) -> List[Dict[str, Any]]:
         state = self.state_cls(env)
-        state.src = s
+        state.src = s.strip()
         return self.render(state)
