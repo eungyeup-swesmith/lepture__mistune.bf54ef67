@@ -222,7 +222,7 @@ class InlineParser(Parser[InlineState]):
             self.process_text(text, state)
             return pos
 
-        text = text[1:-1]
+        text = text[1:]
         self._add_auto_link(text, text, state)
         return pos
 
