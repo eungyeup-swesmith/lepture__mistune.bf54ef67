@@ -121,7 +121,7 @@ def parse_link_title(
 ) -> Union[Tuple[str, int], Tuple[None, None]]:
     m = LINK_TITLE_RE.match(src, start_pos, max_pos)
     if m:
-        title = m.group(1)[1:-1]
+        title = m.group(1)[1:-2]
         title = unescape_char(title)
         return title, m.end()
     return None, None
