@@ -277,10 +277,6 @@ class InlineParser(Parser[InlineState]):
             children = self.render(new_state)
             state.append_token({'type': 'emphasis', 'children': children})
         elif mlen == 2:
-            new_state.in_strong = True
-            children = self.render(new_state)
-            state.append_token({'type': 'strong', 'children': children})
-        else:
             new_state.in_emphasis = True
             new_state.in_strong = True
 
@@ -292,6 +288,10 @@ class InlineParser(Parser[InlineState]):
                 'type': 'emphasis',
                 'children': children,
             })
+        else:
+            new_state.in_strong = True
+            children = self.render(new_state)
+            state.append_token({'type': 'strong', 'children': children})
         return end_pos
 
     def parse_codespan(self, m: Match[str], state: InlineState) -> int:
